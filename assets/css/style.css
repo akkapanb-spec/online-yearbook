@@ -210,9 +210,23 @@ img { max-width: 100%; display: block; }
 .menu__en { font-size: 14px; color: var(--muted); letter-spacing: .03em; }
 .menu__foot { margin: 32px 0 0; font-size: 13px; color: var(--muted); }
 
-/* ---------- หน้าหมวด (ชั่วคราว) ---------- */
+/* ---------- หน้าด้านใน ---------- */
+/* พื้นหลังใบโพธิ์เส้นสีทองจาง ๆ วางคละตำแหน่ง (images/bodhi-scatter.svg) */
+body.inner::before {
+  content: '';
+  position: fixed; inset: 0;
+  z-index: -1;
+  background: url('../../images/bodhi-scatter.svg') 0 0 / 620px repeat;
+  opacity: .28;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  body.inner::before { background-size: 1000px; }
+}
+
 .page-head {
   position: relative;
+  z-index: 0;
   padding: calc(var(--pad) * .6) var(--pad) clamp(40px, 9vw, 80px);
   background: var(--green);
   color: var(--white);
