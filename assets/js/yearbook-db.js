@@ -23,6 +23,15 @@ window.YB = {
     const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${Number(m[1]) + 543}`;
   },
+  // อายุเต็มปี จากวันเกิดแบบ 1987-03-05 (ไม่ใช่รูปแบบนี้ คืนค่า null)
+  age(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return null;
+    const now = new Date();
+    let a = now.getFullYear() - Number(m[1]);
+    if (now.getMonth() + 1 < Number(m[2]) || (now.getMonth() + 1 === Number(m[2]) && now.getDate() < Number(m[3]))) a -= 1;
+    return a >= 0 && a < 130 ? a : null;
+  },
   // อ่านรายชื่อจากฐานข้อมูล (คืนค่า null ถ้าต่อไม่ได้ เช่น เปิดในที่ที่ไม่มีอินเทอร์เน็ต)
   async load(query, ms) {
     const ctl = new AbortController();
