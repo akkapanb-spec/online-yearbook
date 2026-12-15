@@ -664,3 +664,5 @@ body.inner::before {
 .entry-person__name { flex: 1; }
 .entry-person:not(.is-done) .entry-person__name { color: var(--muted); }
 .entry-person__ok { color: var(--green); font-weight: 600; }
+.field input[type="date"] { min-height: 50px; }
+.field__show { color: var(--green); font-size: .95rem; }

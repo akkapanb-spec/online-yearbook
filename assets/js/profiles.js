@@ -22,6 +22,7 @@
         const m = {};
         Object.keys(blank).forEach((k) => { m[k] = ''; });
         Object.assign(m, r.data || {});
+        if (m.birthday) m.birthday = window.YB.thaiDate(m.birthday);
         if (!m.name && !isElderPage) m.name = blank.name || '';
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
         m.key = r.code.toLowerCase();
