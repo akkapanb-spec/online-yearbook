@@ -700,3 +700,9 @@ img.profile__pic { cursor: zoom-in; }
   border: 1px solid rgba(255, 255, 255, .5); background: rgba(0, 0, 0, .3);
   color: #fff; font-size: 28px; line-height: 1; cursor: pointer;
 }
+
+/* ชื่อและฉายาอยู่บรรทัดเดียว ย่อขนาดอัตโนมัติ (assets/js/profiles.js) */
+.profile__name.fit, .profile__dhamma-name.fit { white-space: nowrap; overflow: hidden; }
+.profile__dhamma { display: grid; }
+.profile__dhamma-label { font-size: 13px; color: var(--gold); line-height: 1.4; }
+.profile__dhamma-name { font-size: 16px; color: var(--ink); }
