@@ -134,6 +134,15 @@ img { max-width: 100%; display: block; }
   margin-inline: auto;
   text-align: center;
 }
+.cover__logos {
+  display: flex; justify-content: center; align-items: center;
+  gap: clamp(16px, 5vw, 32px);
+  margin: 0 auto clamp(14px, 3.5vw, 24px);
+}
+.cover__logos img {
+  height: clamp(64px, 17vw, 104px); width: auto;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3));
+}
 .cover__title {
   margin: 0;
   font-family: var(--serif);
