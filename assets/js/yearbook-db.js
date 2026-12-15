@@ -16,6 +16,13 @@ window.YB = {
     if (p === 'A') return 'nawaka'; // รหัส A อยู่ลำดับแรกของพระนวกโพธิ
     return Object.keys(this.sections).find((s) => this.sections[s].prefix === p) || '';
   },
+  // วันที่แบบ 1987-03-05 → 5 มีนาคม 2530 (พ.ศ.) ข้อความอื่นคืนค่าเดิม
+  thaiDate(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+    if (!m) return v || '';
+    const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${Number(m[1]) + 543}`;
+  },
   // อ่านรายชื่อจากฐานข้อมูล (คืนค่า null ถ้าต่อไม่ได้ เช่น เปิดในที่ที่ไม่มีอินเทอร์เน็ต)
   async load(query, ms) {
     const ctl = new AbortController();

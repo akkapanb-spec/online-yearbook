@@ -14,7 +14,7 @@
       { photo: 'photoGroup', label: 'ภาพหมู่พระเถระกับคณะสงฆ์' },
       { f: 'rank', label: 'สมณศักดิ์ / ราชทินนาม (ถ้ามี)' },
       { f: 'name', label: 'ชื่อและฉายาทางธรรม' },
-      { f: 'birthday', label: 'วันคล้ายวันเกิด', hint: 'เช่น 5 มีนาคม' },
+      { f: 'birthday', label: 'วันคล้ายวันเกิด', type: 'date' },
       { f: 'temple', label: 'วัดที่สังกัด' },
       { f: 'position', label: 'ตำแหน่งทางคณะสงฆ์ (ถ้ามี)' },
       { f: 'role', label: 'บทบาทหน้าที่ในหลักสูตร', long: true }
@@ -26,7 +26,7 @@
       { f: 'dhammaName', label: 'ฉายาทางธรรม' },
       { f: 'formerName', label: 'ชื่อ–นามสกุลเดิม' },
       { f: 'nickname', label: 'ชื่อเล่น' },
-      { f: 'birthday', label: 'วันเกิด', hint: 'เช่น 5 มีนาคม 2530' },
+      { f: 'birthday', label: 'วันเกิด', type: 'date' },
       { f: 'hometown', label: 'ภูมิลำเนา' },
       { f: 'occupation', label: 'อาชีพก่อนอุปสมบท' },
       { f: 'inspiration', label: 'แรงบันดาลใจในการบวช', long: true },
@@ -84,7 +84,10 @@
       <label class="field"><span>${esc(x.label)}</span>
         ${x.long
           ? `<textarea name="${x.f}" rows="3" placeholder="${esc(x.hint || '')}">${esc(data[x.f])}</textarea>`
-          : `<input name="${x.f}" type="${x.type || 'text'}" value="${esc(data[x.f])}" placeholder="${esc(x.hint || '')}">`}
+          : x.type === 'date'
+            ? `<input name="${x.f}" type="date"${data[x.f] && !/^\d{4}-\d{2}-\d{2}$/.test(data[x.f]) ? ' data-keep' : ''} min="1900-01-01" max="${new Date().toISOString().slice(0, 10)}" value="${/^\d{4}-\d{2}-\d{2}$/.test(data[x.f] || '') ? esc(data[x.f]) : ''}">
+               <small class="field__show">${esc(YB.thaiDate(data[x.f]) || 'แตะช่องด้านบนเพื่อเลือกวันจากปฏิทิน')}</small>`
+            : `<input name="${x.f}" type="${x.type || 'text'}" value="${esc(data[x.f])}" placeholder="${esc(x.hint || '')}">`}
       </label>`).join('');
     $('pick').hidden = true;
     $('entry').hidden = false;
@@ -93,6 +96,11 @@
   };
 
   $('fields').addEventListener('change', async (e) => {
+    if (e.target.type === 'date') {
+      const show = e.target.parentElement.querySelector('.field__show');
+      if (show) show.textContent = YB.thaiDate(e.target.value) || 'แตะช่องด้านบนเพื่อเลือกวันจากปฏิทิน';
+      return;
+    }
     const input = e.target.closest('input[type=file]');
     if (!input || !input.files[0]) return;
     const box = input.closest('[data-photo]');
@@ -173,7 +181,10 @@
     const btn = $('save');
     const msg = $('entry-msg');
     const data = {};
-    $('entry').querySelectorAll('#fields [name]').forEach((el) => { data[el.name] = el.value; });
+    $('entry').querySelectorAll('#fields [name]').forEach((el) => {
+      if (el.hasAttribute('data-keep') && !el.value) return; // เก็บวันเกิดแบบข้อความเดิมไว้ ถ้ายังไม่ได้เลือกจากปฏิทิน
+      data[el.name] = el.value;
+    });
     btn.disabled = true;
     msg.textContent = 'กำลังบันทึก…';
     $('view').hidden = true;
