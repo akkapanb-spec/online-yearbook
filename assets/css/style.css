@@ -98,34 +98,28 @@ img { max-width: 100%; display: block; }
   pointer-events: none;
 }
 
-/* ภาพพระมหาเจดีย์ ฝั่งซ้ายล่าง ใต้ข้อความชื่อเรื่อง */
+/* ภาพพระมหาเจดีย์ ตรงกลางหน้าปก แบบโปร่งแสง ขอบจางกลืนพื้นหลัง */
 .cover__temple {
   position: absolute;
-  left: calc(var(--pad) * .4);
-  bottom: calc(var(--pad) + 30px);
-  height: min(50svh, 118vw);
-  width: auto;
-  max-width: 62vw;
-  object-fit: contain;
-  object-position: left bottom;
-  /* ให้ขอบล่างของภาพค่อย ๆ จางหาย กลืนกับพื้นหลัง */
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
-  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--pad) + 24px);
+  transform: translateX(-50%);
+  width: 100%;
+  height: 56svh;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: .62;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  z-index: 1;
   pointer-events: none;
 }
 @media (min-width: 900px) {
-  /* จอกว้าง: ภาพอยู่คอลัมน์ซ้าย ข้อความขยับไปทางขวา */
   .cover__temple {
-    left: var(--pad);
-    height: min(78svh, 760px);
-    max-width: 38vw;
+    width: min(1100px, 86vw);
+    height: min(50svh, 560px);
+    object-position: 50% 30%;
   }
-  .cover__content {
-    margin-left: min(calc(78svh * .6 + var(--pad) * 2), 40vw);
-    padding-top: max(calc(var(--pad) * .6 + 72px), 16svh);
-  }
-  .cover__edition { left: auto; text-align: right; }
 }
 
 .cover__bar {
@@ -137,7 +131,8 @@ img { max-width: 100%; display: block; }
   position: relative; z-index: 2;
   padding: calc(var(--pad) * .6 + 72px) var(--pad) var(--pad);
   max-width: 1200px;
-  text-align: left;
+  margin-inline: auto;
+  text-align: center;
 }
 .cover__title {
   margin: 0;
@@ -157,7 +152,7 @@ img { max-width: 100%; display: block; }
 }
 .cover__rule {
   width: 56px; height: 1px;
-  margin: clamp(18px, 4vw, 30px) 0;
+  margin: clamp(18px, 4vw, 30px) auto;
   background: var(--gold-soft);
   border: 0;
 }
@@ -177,6 +172,7 @@ img { max-width: 100%; display: block; }
   margin: 0;
   font-size: 13px;
   color: rgba(255, 253, 248, .85);
+  text-align: center;
   text-wrap: balance;
 }
 
