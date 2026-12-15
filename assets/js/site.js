@@ -1,9 +1,9 @@
-/* หนังสือรุ่น พระนวกโพธิและแม่ชีพรหมโพธิ รุ่นที่ 8 ปี 2569
+/* หนังสือรุ่น พระนวกะโพธิและแม่ชีพรหมโพธิ รุ่นที่ 8 ปี 2569
  * เมนูหลักของทั้งเว็บไซต์อยู่ที่นี่ที่เดียว แก้ชื่อหรือเพิ่มหัวข้อได้ในรายการ MENU ด้านล่าง
  */
 const MENU = [
   { th: 'รายชื่อพระเถรานุเถระ ประจำหลักสูตร', href: 'sections/elders.html' },
-  { th: 'รายชื่อพระนวกโพธิ', href: 'sections/nawaka-bodhi.html' },
+  { th: 'รายชื่อพระนวกะโพธิ', href: 'sections/nawaka-bodhi.html' },
   { th: 'รายชื่อแม่ชีพรหมโพธิ', href: 'sections/phrom-bodhi.html' },
   { th: 'บันทึกวันวาน', en: 'Our Memories', href: 'sections/memories.html' },
   { th: 'รอยทางแห่งศรัทธา', en: 'Journey of Faith', href: 'sections/journey-of-faith.html' },
@@ -44,7 +44,7 @@ const MENU = [
             </a>
           </li>`).join('')}
       </ol>
-      <p class="menu__foot">พระนวกโพธิและแม่ชีพรหมโพธิ · รุ่นที่ 8 · ปี 2569</p>
+      <p class="menu__foot">พระนวกะโพธิและแม่ชีพรหมโพธิ · รุ่นที่ 8 · ปี 2569</p>
     </div>`;
   document.body.appendChild(nav);
 

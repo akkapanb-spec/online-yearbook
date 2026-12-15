@@ -8,12 +8,12 @@ window.YB = {
   key: 'sb_publishable__Q7rL45E7_TRxBZmGyTFhA_DIEfyXOF',
   sections: {
     elders: { prefix: 'T', title: 'พระเถรานุเถระ', page: 'sections/elders.html' },
-    nawaka: { prefix: 'M', title: 'พระนวกโพธิ', page: 'sections/nawaka-bodhi.html' },
+    nawaka: { prefix: 'M', title: 'พระนวกะโพธิ', page: 'sections/nawaka-bodhi.html' },
     phrom: { prefix: 'N', title: 'แม่ชีพรหมโพธิ', page: 'sections/phrom-bodhi.html' }
   },
   sectionOf(code) {
     const p = String(code || '').trim().toUpperCase().charAt(0);
-    if (p === 'A') return 'nawaka'; // รหัส A อยู่ลำดับแรกของพระนวกโพธิ
+    if (p === 'A') return 'nawaka'; // รหัส A อยู่ลำดับแรกของพระนวกะโพธิ
     return Object.keys(this.sections).find((s) => this.sections[s].prefix === p) || '';
   },
   // วันที่แบบ 1987-03-05 → 5 มีนาคม 2530 (พ.ศ.) ข้อความอื่นคืนค่าเดิม
