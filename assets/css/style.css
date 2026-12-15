@@ -267,9 +267,10 @@ body.inner::before {
 .page-head__bar { display: flex; align-items: center; justify-content: space-between; }
 .page-head__back { font-size: 14px; text-decoration: none; color: rgba(255, 253, 248, .85); }
 .page-head__back:hover { color: var(--gold-soft); }
-.page-head__num { margin: clamp(28px, 7vw, 56px) 0 4px; font-family: var(--serif); color: var(--gold-soft); }
+.page-head__num { font-family: var(--serif); color: var(--gold-soft); font-size: .62em; font-weight: 400; flex: none; }
 .page-head h1 {
-  margin: 0; position: relative;
+  margin: clamp(28px, 7vw, 56px) 0 0; position: relative;
+  display: flex; align-items: baseline; gap: .45em;
   font-family: var(--serif); font-weight: 600;
   font-size: clamp(26px, 7vw, 48px); line-height: 1.35;
 }
@@ -363,6 +364,25 @@ body.inner::before {
   font-size: clamp(16px, 4.4vw, 19px); color: var(--green); line-height: 1.5;
 }
 .profile__answer { margin-top: 6px !important; font-size: 14px; color: var(--muted); }
+
+/* ปุ่มเลื่อนดูประวัติทีละรูป */
+.profile { scroll-margin-top: 16px; }
+.profiles { scroll-margin-top: 16px; }
+.pager {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 18px;
+}
+.pager__btn {
+  min-height: 46px; padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 74, 55, .3);
+  background: var(--white); color: var(--green);
+  font: inherit; font-size: 16px; cursor: pointer;
+}
+.pager__btn.is-next { background: var(--green); color: var(--white); border-color: var(--green); }
+.pager__btn:disabled { opacity: .35; cursor: default; }
+.pager__btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pager__count { font-size: 14px; color: var(--muted); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .menu, .menu__list a { transition: none; }

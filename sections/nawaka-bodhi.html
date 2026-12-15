@@ -18,14 +18,18 @@
         <span class="icon-menu" aria-hidden="true"></span>
       </button>
     </div>
-    <p class="page-head__num">02</p>
-    <h1>รายชื่อพระนวกโพธิ</h1>
+    <h1><span class="page-head__num">02</span><span>รายชื่อพระนวกโพธิ</span></h1>
   </header>
 
   <main class="page-body">
     <p class="page-intro">ประวัติของพระนวกโพธิแต่ละรูป</p>
     <!-- การ์ดประวัติสร้างจากข้อมูลใน assets/js/nawaka-bodhi.js -->
     <div class="profiles" id="profiles"></div>
+    <nav class="pager" id="pager" aria-label="เลื่อนดูประวัติ">
+      <button type="button" class="pager__btn" data-step="-1">‹ ก่อนหน้า</button>
+      <span class="pager__count" aria-live="polite"></span>
+      <button type="button" class="pager__btn is-next" data-step="1">ถัดไป ›</button>
+    </nav>
   </main>
 
   <script src="../assets/js/site.js"></script>

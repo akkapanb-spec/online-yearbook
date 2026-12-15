@@ -363,4 +363,35 @@ window.NAWAKA = [
         <p class="profile__answer">${m.quote ? esc(m.quote) : 'ข้อความจากเจ้าของประวัติ'}</p>
       </blockquote>
     </article>`).join('');
+
+  // แสดงประวัติทีละรูป พร้อมปุ่ม ก่อนหน้า / ถัดไป (จำหน้าไว้ในลิงก์ เช่น #m5)
+  const cards = [...list.querySelectorAll('.profile')];
+  const pager = document.getElementById('pager');
+  const count = pager.querySelector('.pager__count');
+  const [prev, next] = pager.querySelectorAll('.pager__btn');
+  let cur = 0;
+  const show = (i, scroll) => {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    cards.forEach((c, n) => { c.hidden = n !== cur; });
+    count.textContent = `${cur + 1} / ${cards.length}`;
+    prev.disabled = cur === 0;
+    next.disabled = cur === cards.length - 1;
+    if (scroll) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const fromHash = () => {
+    const i = cards.findIndex((c) => '#' + c.id === location.hash);
+    return i < 0 ? 0 : i;
+  };
+  pager.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-step]');
+    if (!b) return;
+    show(cur + Number(b.dataset.step), true);
+    try { history.replaceState(null, '', '#' + cards[cur].id); } catch (err) { /* ไม่เป็นไร */ }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') next.click();
+    if (e.key === 'ArrowLeft') prev.click();
+  });
+  window.addEventListener('hashchange', () => show(fromHash(), false));
+  show(fromHash(), false);
 })();
