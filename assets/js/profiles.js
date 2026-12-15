@@ -1,6 +1,7 @@
 /*
- * แสดงการ์ดประวัติ (ใช้ร่วมกันทั้งหน้าพระนวกโพธิและหน้าแม่ชีพรหมโพธิ)
+ * แสดงการ์ดประวัติ (ใช้ร่วมกันทั้งหน้าพระเถรานุเถระ พระนวกโพธิ และแม่ชีพรหมโพธิ)
  * ข้อมูลมาจาก window.PROFILES ในไฟล์ข้อมูลของแต่ละหน้า
+ * หน้าพระเถรานุเถระใช้แบบฟอร์มของตัวเอง (window.PROFILE_KIND = 'elder')
  */
 (function () {
   const list = document.getElementById('profiles');
@@ -12,8 +13,36 @@
     : `<div class="profile__pic ${cls} is-empty"><span class="profile__icon" aria-hidden="true"></span><span class="profile__pictext">${text}</span></div>`;
   const row = (label, v) => `<div class="profile__row"><dt>${label}</dt><dd>${val(v)}</dd></div>`;
 
-  list.innerHTML = window.PROFILES.map((m) => `
-    <article class="profile" id="${esc(m.code.replace(/\s+/g, '').toLowerCase())}">
+  const isElder = window.PROFILE_KIND === 'elder';
+  window.PROFILES.forEach((m, i) => { m.code = m.code || ''; m.id = m.code ? m.code.replace(/\s+/g, '').toLowerCase() : 'p' + (i + 1); });
+
+  // แบบฟอร์มพระเถรานุเถระ
+  const elderCard = (m) => `
+    <article class="profile is-elder" id="${esc(m.id)}">
+      <div class="profile__top">
+        <div class="profile__pics">
+          ${m.code ? `<p class="profile__code">${esc(m.code)}</p>` : ''}
+          ${pic(m.photo, 'ภาพถ่ายพระเถระคู่กับเครื่องยศสมณศักดิ์', 'is-main', '<span>ภาพถ่ายพระเถระ</span><span>คู่กับเครื่องยศ</span><span>สมณศักดิ์</span>')}
+        </div>
+        <div class="profile__info">
+          <h2 class="profile__name">${esc(m.rank || m.name || 'พระ …')}</h2>
+          <dl class="profile__list">
+            ${row('สมณศักดิ์ / ราชทินนาม <small>(ถ้ามี)</small>', m.rank)}
+            ${row('ชื่อและฉายาทางธรรม', m.name)}
+            ${row('วันคล้ายวันเกิด', m.birthday)}
+            ${row('วัดที่สังกัด', m.temple)}
+            ${row('ตำแหน่งทางคณะสงฆ์ <small>(ถ้ามี)</small>', m.position)}
+            ${row('บทบาทหน้าที่ในหลักสูตร', m.role)}
+          </dl>
+        </div>
+      </div>
+      <div class="profile__group">
+        ${pic(m.photoGroup, 'ภาพหมู่พระเถระกับคณะสงฆ์', 'is-group', '<span>ภาพหมู่พระเถระ</span><span>กับคณะสงฆ์</span>')}
+      </div>
+    </article>`;
+
+  list.innerHTML = window.PROFILES.map((m) => isElder ? elderCard(m) : `
+    <article class="profile" id="${esc(m.id)}">
       <div class="profile__top">
         <div class="profile__pics">
           <p class="profile__code">${esc(m.code)}</p>
@@ -85,7 +114,7 @@
   const people = window.PROFILES.map((m, i) => ({
     i, m,
     num: m.code.replace(/\D/g, ''),
-    text: norm([m.code, m.name, m.dhammaName, m.formerName, m.nickname].join(' '))
+    text: norm([m.code, m.name, m.dhammaName, m.formerName, m.nickname, m.rank, m.temple].join(' '))
   }));
   const find = (q) => {
     const n = norm(q);
@@ -111,8 +140,8 @@
     results.innerHTML = found.length
       ? `<p class="results__head">พบ ${found.length} รายการ</p>` + found.map((p) => `
         <button type="button" class="results__item" data-i="${p.i}">
-          <span class="results__code">${esc(p.m.code)}</span>
-          <span class="results__name">${esc(p.m.name)}${p.m.nickname ? ' (' + esc(p.m.nickname) + ')' : ''}</span>
+          ${p.m.code ? `<span class="results__code">${esc(p.m.code)}</span>` : ''}
+          <span class="results__name">${esc(p.m.rank || p.m.name)}${p.m.nickname ? ' (' + esc(p.m.nickname) + ')' : ''}</span>
         </button>`).join('')
       : '<p class="results__head">ไม่พบรายชื่อที่ค้นหา</p>';
   };
