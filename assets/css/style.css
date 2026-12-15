@@ -560,6 +560,13 @@ body.inner::before {
   font-family: var(--serif); font-size: 14px;
 }
 
+/* การ์ดพระเถรานุเถระ: ภาพหมู่เต็มความกว้างใต้ประวัติ */
+.profile__group { margin-top: 16px; }
+.is-elder .profile__name { padding-bottom: 12px; border-bottom: 1px solid rgba(184, 145, 58, .3); }
+.profile__pic.is-group { aspect-ratio: 16 / 9; }
+.profile__pic.is-group.is-empty { background: #eef0ea; }
+.profile__pic.is-group .profile__icon { background: var(--green); }
+
 /* ปุ่มเลื่อนดูประวัติทีละรูป */
 .profile { scroll-margin-top: 16px; }
 .profiles { scroll-margin-top: 16px; }

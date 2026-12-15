@@ -14,20 +14,33 @@
   <header class="page-head">
     <div class="page-head__bar">
       <a class="page-head__back" href="../index.html">← หน้าปก</a>
-      <button class="icon-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="เปิดเมนู">
+      <div class="page-head__tools">
+        <form class="search" role="search" id="search">
+          <span class="search__icon" aria-hidden="true"></span>
+          <input class="search__input" id="search-input" type="search" placeholder="ค้นหา ชื่อ / วัด" aria-label="ค้นหาประวัติ ด้วยชื่อ สมณศักดิ์ หรือวัด" autocomplete="off" enterkeyhint="search">
+        </form>
+        <button class="icon-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="เปิดเมนู">
         <span class="icon-menu" aria-hidden="true"></span>
-      </button>
+        </button>
+      </div>
     </div>
     <h1><span class="page-head__num">01</span><span>รายชื่อพระเถรานุเถระ ประจำหลักสูตร</span></h1>
   </header>
 
   <main class="page-body">
-    <div class="placeholder">
-      <strong>กำลังจัดทำเนื้อหา</strong>
-      เนื้อหาของหัวข้อนี้จะเพิ่มเข้ามาเร็ว ๆ นี้
-    </div>
+    <div class="results" id="results" hidden></div>
+    <p class="page-intro">ประวัติของพระเถรานุเถระแต่ละรูป</p>
+    <!-- การ์ดประวัติสร้างจากข้อมูลใน assets/js/elders.js -->
+    <div class="profiles" id="profiles"></div>
+    <nav class="pager" id="pager" aria-label="เลื่อนดูประวัติ">
+      <button type="button" class="pager__btn" data-step="-1">‹ ก่อนหน้า</button>
+      <span class="pager__count" aria-live="polite"></span>
+      <button type="button" class="pager__btn is-next" data-step="1">ถัดไป ›</button>
+    </nav>
   </main>
 
   <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/elders.js"></script>
+  <script src="../assets/js/profiles.js"></script>
 </body>
 </html>
