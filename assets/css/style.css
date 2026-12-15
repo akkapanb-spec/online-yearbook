@@ -301,6 +301,16 @@ body.inner::before {
   gap: clamp(14px, 4vw, 28px);
 }
 .profile__pics { display: grid; gap: 10px; align-content: start; }
+.profile__code {
+  margin: 0;
+  justify-self: start;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--gold-soft);
+  font-family: var(--serif); font-weight: 600;
+  font-size: 15px; letter-spacing: .04em;
+}
 .profile__pic {
   width: 100%;
   border-radius: 14px;
