@@ -31,7 +31,7 @@ const MENU = [
           <span class="icon-close" aria-hidden="true"></span>
         </button>
       </div>
-      <p class="menu__eyebrow">สารบัญ</p>
+      <p class="menu__eyebrow">สารบัญแห่งความทรงจำ</p>
       <ol class="menu__list">
         ${MENU.map((m, i) => `
           <li>

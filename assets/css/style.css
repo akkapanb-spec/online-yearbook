@@ -163,14 +163,9 @@ img { max-width: 100%; display: block; }
 .menu.is-open { opacity: 1; transform: none; }
 .menu::before {
   content: '';
-  position: fixed;
-  right: -60px; bottom: -40px;
-  width: 300px; height: 390px;
-  background: var(--gold);
-  -webkit-mask: var(--leaf) center / contain no-repeat;
-  mask: var(--leaf) center / contain no-repeat;
-  opacity: .09;
-  transform: rotate(-16deg);
+  position: fixed; inset: 0;
+  background: url('../../images/bodhi-leaves.png') center top / 720px auto repeat;
+  opacity: .16;
   pointer-events: none;
 }
 .menu__inner {
@@ -234,13 +229,15 @@ body.inner::before {
 }
 .page-head::after {
   content: '';
-  position: absolute; right: -30px; bottom: -50px;
-  width: 200px; height: 260px;
-  background: var(--gold-soft);
-  -webkit-mask: var(--leaf) center / contain no-repeat;
-  mask: var(--leaf) center / contain no-repeat;
-  opacity: .16; transform: rotate(-16deg);
+  position: absolute; inset: 0;
+  background: url('../../images/bodhi-leaves.png') right -40px center / 560px auto no-repeat;
+  opacity: .26;
+  pointer-events: none;
 }
+@media (min-width: 900px) {
+  .page-head::after { background-size: 760px auto; background-position: right 4% center; }
+}
+.page-head > * { position: relative; z-index: 1; }
 .page-head__bar { display: flex; align-items: center; justify-content: space-between; }
 .page-head__back { font-size: 14px; text-decoration: none; color: rgba(255, 253, 248, .85); }
 .page-head__back:hover { color: var(--gold-soft); }
