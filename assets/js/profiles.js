@@ -13,9 +13,6 @@
     list.innerHTML = '<p class="profiles__loading">กำลังโหลดข้อมูล…</p>';
     const rows = await window.YB.load(`select=code,sort,data&section=eq.${section}&order=sort`);
     if (rows && rows.length) {
-      // ปุ่มกรอกประวัติด้วยตนเอง (แสดงเฉพาะเมื่อเชื่อมต่อฐานข้อมูลได้)
-      const intro = document.querySelector('.page-intro');
-      if (intro) intro.insertAdjacentHTML('afterend', `<p class="entry-cta"><a class="btn-line" href="../entry/?s=${section}">✎ กรอก / แก้ไขประวัติของท่าน</a></p>`);
       const blank = window.PROFILES[0] || {};
       const isElderPage = window.PROFILE_KIND === 'elder';
       window.PROFILES = rows.map((r) => {
