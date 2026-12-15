@@ -129,18 +129,20 @@ img { max-width: 100%; display: block; }
 }
 .cover__content {
   position: relative; z-index: 2;
-  padding: calc(var(--pad) * .6 + 72px) var(--pad) var(--pad);
+  padding: calc(var(--pad) * .6 + 92px) var(--pad) var(--pad);
   max-width: 1200px;
   margin-inline: auto;
   text-align: center;
 }
 .cover__logos {
+  position: absolute; left: 50%; top: calc(var(--pad) * .6 + 24px);
+  transform: translate(-50%, -50%);
+  z-index: 3;
   display: flex; justify-content: center; align-items: center;
-  gap: clamp(16px, 5vw, 32px);
-  margin: 0 auto clamp(14px, 3.5vw, 24px);
+  gap: clamp(14px, 4vw, 28px);
 }
 .cover__logos img {
-  height: clamp(64px, 17vw, 104px); width: auto;
+  height: clamp(56px, 15vw, 84px); width: auto;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3));
 }
 .cover__title {
