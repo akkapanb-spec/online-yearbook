@@ -176,6 +176,132 @@ img { max-width: 100%; display: block; }
   text-wrap: balance;
 }
 
+/* ---------- หน้าแรกแบบหนังสือ (ปัดซ้าย/ขวา) ---------- */
+body.home { overflow: hidden; height: 100svh; }
+.book {
+  display: flex;
+  width: 100vw; height: 100vh; height: 100svh;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.book::-webkit-scrollbar { display: none; }
+.book > * {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.book .cover { min-height: 0; }
+.book__bar { position: fixed; z-index: 20; }
+body.on-leaf .book__bar .icon-btn {
+  color: var(--green);
+  background: rgba(255, 253, 248, .85);
+  border-color: rgba(31, 74, 55, .25);
+}
+.cover__hint {
+  position: absolute; right: var(--pad); bottom: calc(var(--pad) + 66px);
+  z-index: 2; margin: 0;
+  padding: 4px 14px; border-radius: 999px;
+  background: rgba(20, 50, 31, .45);
+  color: var(--white); font-size: 14px;
+  animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint { 0%, 100% { transform: none; } 50% { transform: translateX(-6px); } }
+.book .cover__edition { bottom: calc(var(--pad) + 26px); }
+
+/* หน้าคำอนุโมทนาพจน์ / คำนำ: พื้นหลังแบบเดียวกับหน้าเมนู */
+.leaf {
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+}
+.leaf::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('../../images/bodhi-leaves.png') center top / 720px auto repeat;
+  opacity: .16;
+  pointer-events: none;
+}
+.leaf__inner {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 84px var(--pad) 72px;
+  color: var(--ink);
+  font-size: 17px; line-height: 1.85;
+}
+.leaf__inner p { margin: 0 0 1em; text-indent: 2em; }
+.leaf__inner .leaf__cont { text-indent: 0; }
+.leaf__portrait {
+  width: min(42vw, 170px); height: auto;
+  aspect-ratio: 5 / 7; object-fit: cover;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  box-shadow: 0 6px 22px rgba(20, 50, 31, .18);
+}
+.leaf__seal { width: min(36vw, 150px); height: auto; margin: 0 auto 14px; }
+.leaf__title {
+  margin: 0 0 22px;
+  text-align: center;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(24px, 6.4vw, 32px); line-height: 1.4;
+  color: #9a6a1c;
+}
+.t-gold { color: #9a6a1c; }
+.t-green { color: var(--green); }
+.leaf__list { list-style: none; margin: 0 0 1em; padding: 0; }
+.leaf__list li { display: flex; gap: .5em; padding-left: 1.4em; }
+.leaf__list li > span { flex: none; }
+.leaf__list li p { text-indent: 0; margin: 0 0 .4em; }
+.leaf__verse { margin: 1.4em 0 0 2em; }
+.leaf__verse p { text-indent: 0; margin: 0 0 .6em; }
+.leaf__sign { margin-top: 1.6em; text-align: center; }
+.leaf__sign p { text-indent: 0; line-height: 1.75; }
+.leaf__signature { width: min(70%, 320px); height: auto; margin: 0 auto 8px; }
+
+/* จุดบอกหน้า และลูกศร (ลูกศรแสดงเฉพาะจอที่ใช้เมาส์) */
+.book__nav {
+  position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  pointer-events: none;
+}
+.book__dots {
+  display: flex; gap: 2px; padding: 2px 6px;
+  border-radius: 999px; background: rgba(20, 50, 31, .78);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+  pointer-events: auto;
+}
+.book__dot {
+  width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.book__dot::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255, 253, 248, .6);
+  transition: width .2s, background .2s;
+}
+.book__dot[aria-selected='true']::before { width: 18px; border-radius: 4px; background: var(--gold-soft); }
+.book__arrow {
+  display: none;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(31, 74, 55, .25);
+  background: rgba(255, 253, 248, .9); color: var(--green);
+  font-size: 24px; line-height: 1; cursor: pointer;
+  pointer-events: auto;
+}
+.book__arrow:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .book__arrow { display: block; }
+  .cover__hint { display: none; }
+}
+
 /* ---------- เมนู ---------- */
 .menu {
   position: fixed; inset: 0; z-index: 50;
@@ -443,6 +569,7 @@ body.inner::before {
 .pager__count { font-size: 14px; color: var(--muted); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
+  .cover__hint { animation: none; }
   .menu, .menu__list a { transition: none; }
 }
 
