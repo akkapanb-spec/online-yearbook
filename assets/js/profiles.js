@@ -20,8 +20,8 @@
         Object.keys(blank).forEach((k) => { m[k] = ''; });
         Object.assign(m, r.data || {});
         if (m.birthday) {
-          const age = window.YB.age(m.birthday);
-          m.birthday = window.YB.thaiDate(m.birthday) + (age !== null ? ` (อายุ ${age} ปี)` : '');
+          m.age = window.YB.age(m.birthday);
+          m.birthday = window.YB.thaiDate(m.birthday);
         }
         if (!m.name && !isElderPage) m.name = blank.name || '';
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
@@ -35,6 +35,7 @@
   const pic = (src, label, cls, text) => src
     ? `<img class="profile__pic ${cls}" src="${/^https:\/\//.test(src) ? esc(src) : '../images/' + esc(src)}" alt="${label}" loading="lazy">`
     : `<div class="profile__pic ${cls} is-empty"><span class="profile__icon" aria-hidden="true"></span><span class="profile__pictext">${text}</span></div>`;
+  const bday = (label, m) => `<div class="profile__row"><dt>${label}</dt><dd>${val(m.birthday)}${m.age != null ? `<span class="profile__age">อายุ ${m.age} ปี</span>` : ''}</dd></div>`;
   const row = (label, v) => `<div class="profile__row"><dt>${label}</dt><dd>${val(v)}</dd></div>`;
 
   const isElder = window.PROFILE_KIND === 'elder';
@@ -56,7 +57,7 @@
           <dl class="profile__list">
             ${row('สมณศักดิ์ / ราชทินนาม <small>(ถ้ามี)</small>', m.rank)}
             ${row('ชื่อและฉายาทางธรรม', m.name)}
-            ${row('วันคล้ายวันเกิด', m.birthday)}
+            ${bday('วันคล้ายวันเกิด', m)}
             ${row('วัดที่สังกัด', m.temple)}
             ${row('ตำแหน่งทางคณะสงฆ์ <small>(ถ้ามี)</small>', m.position)}
             ${row('บทบาทหน้าที่ในหลักสูตร', m.role)}
@@ -83,7 +84,7 @@
           <dl class="profile__list">
             ${row('ชื่อ–นามสกุลเดิม', m.formerName)}
             ${row('ชื่อเล่น', m.nickname)}
-            ${row('วันเกิด', m.birthday)}
+            ${bday('วันเกิด', m)}
             ${row('ภูมิลำเนา', m.hometown)}
             ${row(list.dataset.occupationLabel || 'อาชีพก่อนอุปสมบท', m.occupation)}
             ${row('แรงบันดาลใจในการบวช', m.inspiration)}
