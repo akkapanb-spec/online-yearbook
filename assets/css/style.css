@@ -1,0 +1,257 @@
+/* Modern Buddhist Minimalism: ขาว ทอง เขียว เรียบ สงบ อบอุ่น */
+:root {
+  --white: #fffdf8;
+  --cream: #f7f1e3;
+  --gold: #b8913a;
+  --gold-soft: #d9bf7f;
+  --green: #1f4a37;
+  --green-deep: #14321f;
+  --ink: #2b2a25;
+  --muted: #6f6a5c;
+  --serif: 'Noto Serif Thai', 'Sarabun', serif;
+  --sans: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 56px);
+  --leaf: url('../../images/bodhi-leaf.svg');
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body.no-scroll { overflow: hidden; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ---------- ปุ่มไอคอน ---------- */
+.icon-btn {
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: rgba(20, 50, 31, .28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--white);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.icon-btn:hover { background: rgba(20, 50, 31, .5); border-color: var(--gold-soft); }
+.icon-btn:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+
+.icon-menu, .icon-menu::before, .icon-menu::after {
+  display: block; width: 20px; height: 1.5px; background: currentColor; border-radius: 2px;
+}
+.icon-menu { position: relative; }
+.icon-menu::before, .icon-menu::after { content: ''; position: absolute; left: 0; }
+.icon-menu::before { top: -6px; }
+.icon-menu::after { top: 6px; width: 13px; }
+
+.icon-close { position: relative; width: 20px; height: 20px; }
+.icon-close::before, .icon-close::after {
+  content: ''; position: absolute; top: 50%; left: 0; width: 20px; height: 1.5px;
+  background: currentColor; border-radius: 2px;
+}
+.icon-close::before { transform: rotate(45deg); }
+.icon-close::after { transform: rotate(-45deg); }
+
+/* ---------- หน้าปก ---------- */
+.cover {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--white);
+  background: var(--green-deep);
+}
+.cover__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* เงาไล่สีด้านบนให้อ่านตัวอักษรได้ชัดบนภาพทุกแบบ */
+.cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 34, 22, .78) 0%, rgba(14, 34, 22, .45) 32%, rgba(14, 34, 22, 0) 58%),
+    linear-gradient(0deg, rgba(14, 34, 22, .45) 0%, rgba(14, 34, 22, 0) 22%);
+  z-index: 1;
+}
+/* ใบโพธิ์จาง ๆ */
+.cover::after {
+  content: '';
+  position: absolute;
+  right: -8vmin; bottom: -6vmin;
+  width: 46vmin; height: 60vmin;
+  background: var(--gold-soft);
+  -webkit-mask: var(--leaf) center / contain no-repeat;
+  mask: var(--leaf) center / contain no-repeat;
+  opacity: .22;
+  transform: rotate(-18deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cover__bar {
+  position: absolute; top: 0; right: 0;
+  padding: calc(var(--pad) * .6) var(--pad);
+  z-index: 3;
+}
+.cover__content {
+  position: relative; z-index: 2;
+  padding: calc(var(--pad) * .6 + 72px) var(--pad) var(--pad);
+  max-width: 1200px;
+  text-align: left;
+}
+.cover__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -.005em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
+}
+.cover__title > span { display: block; white-space: nowrap; }
+.cover__title > span.is-wrapped { white-space: normal; text-wrap: balance; }
+.cover__line1 { font-size: clamp(30px, 8.4vw, 76px); }
+.cover__line2 {
+  font-size: clamp(26px, 7.2vw, 64px);
+  color: var(--gold-soft);
+  margin-top: .1em;
+}
+.cover__rule {
+  width: 56px; height: 1px;
+  margin: clamp(18px, 4vw, 30px) 0;
+  background: var(--gold-soft);
+  border: 0;
+}
+.cover__by {
+  margin: 0;
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 400;
+  color: rgba(255, 253, 248, .92);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.cover__by.is-wrapped { white-space: normal; text-wrap: balance; line-height: 1.6; }
+.cover__by.is-wrapped > span { white-space: nowrap; }
+.cover__edition {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad);
+  z-index: 2;
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 253, 248, .85);
+  text-wrap: balance;
+}
+
+/* ---------- เมนู ---------- */
+.menu {
+  position: fixed; inset: 0; z-index: 50;
+  background: var(--white);
+  color: var(--green);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.menu.is-open { opacity: 1; transform: none; }
+.menu::before {
+  content: '';
+  position: fixed;
+  right: -60px; bottom: -40px;
+  width: 300px; height: 390px;
+  background: var(--gold);
+  -webkit-mask: var(--leaf) center / contain no-repeat;
+  mask: var(--leaf) center / contain no-repeat;
+  opacity: .09;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.menu__inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--pad) * .6) var(--pad) var(--pad);
+}
+.menu__top { display: flex; align-items: center; justify-content: space-between; }
+.menu__home {
+  font-size: 14px; text-decoration: none; color: var(--muted);
+}
+.menu__home:hover { color: var(--gold); }
+.menu .icon-btn { color: var(--green); border-color: rgba(31, 74, 55, .25); background: transparent; }
+.menu .icon-btn:hover { border-color: var(--gold); }
+.menu__eyebrow {
+  margin: clamp(24px, 6vw, 48px) 0 8px;
+  font-size: 14px; font-weight: 500; color: var(--gold);
+}
+.menu__list { list-style: none; margin: 0; padding: 0; }
+.menu__list li { border-bottom: 1px solid rgba(184, 145, 58, .25); }
+.menu__list a {
+  display: flex; gap: 18px; align-items: baseline;
+  padding: 18px 0;
+  text-decoration: none;
+  transition: color .2s, padding .2s;
+}
+.menu__list a:hover, .menu__list a:focus-visible { color: var(--gold); padding-left: 6px; outline: none; }
+.menu__list a[aria-current='page'] { color: var(--gold); }
+.menu__num {
+  font-family: var(--serif);
+  font-size: 14px; color: var(--gold);
+  min-width: 22px;
+}
+.menu__text { display: flex; flex-direction: column; }
+.menu__th { font-family: var(--serif); font-size: clamp(18px, 4.6vw, 24px); line-height: 1.45; }
+.menu__en { font-size: 14px; color: var(--muted); letter-spacing: .03em; }
+.menu__foot { margin: 32px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- หน้าหมวด (ชั่วคราว) ---------- */
+.page-head {
+  position: relative;
+  padding: calc(var(--pad) * .6) var(--pad) clamp(40px, 9vw, 80px);
+  background: var(--green);
+  color: var(--white);
+  overflow: hidden;
+}
+.page-head::after {
+  content: '';
+  position: absolute; right: -30px; bottom: -50px;
+  width: 200px; height: 260px;
+  background: var(--gold-soft);
+  -webkit-mask: var(--leaf) center / contain no-repeat;
+  mask: var(--leaf) center / contain no-repeat;
+  opacity: .16; transform: rotate(-16deg);
+}
+.page-head__bar { display: flex; align-items: center; justify-content: space-between; }
+.page-head__back { font-size: 14px; text-decoration: none; color: rgba(255, 253, 248, .85); }
+.page-head__back:hover { color: var(--gold-soft); }
+.page-head__num { margin: clamp(28px, 7vw, 56px) 0 4px; font-family: var(--serif); color: var(--gold-soft); }
+.page-head h1 {
+  margin: 0; position: relative;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(26px, 7vw, 48px); line-height: 1.35;
+}
+.page-head__en { margin: 4px 0 0; color: rgba(255, 253, 248, .8); letter-spacing: .03em; }
+.page-body { max-width: 720px; margin: 0 auto; padding: clamp(32px, 8vw, 72px) var(--pad); }
+.placeholder {
+  padding: 32px 24px;
+  border: 1px dashed var(--gold-soft);
+  border-radius: 16px;
+  background: var(--cream);
+  text-align: center;
+  color: var(--muted);
+}
+.placeholder strong { display: block; color: var(--green); font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu__list a { transition: none; }
+}
+
+@media (max-width: 359px) {
+  .cover__by.is-wrapped > span { white-space: normal; }
+}
