@@ -211,17 +211,17 @@ img { max-width: 100%; display: block; }
 .menu__foot { margin: 32px 0 0; font-size: 13px; color: var(--muted); }
 
 /* ---------- หน้าด้านใน ---------- */
-/* พื้นหลังใบโพธิ์เส้นสีทองจาง ๆ วางคละตำแหน่ง (images/bodhi-scatter.svg) */
+/* พื้นหลังใบโพธิ์สีทองจาง ๆ จากภาพที่ผู้จัดทำส่งมา (images/bodhi-leaves.png, พื้นโปร่งใส) */
 body.inner::before {
   content: '';
   position: fixed; inset: 0;
   z-index: -1;
-  background: url('../../images/bodhi-scatter.svg') 0 0 / 620px repeat;
-  opacity: .28;
+  background: url('../../images/bodhi-leaves.png') center top / 720px auto repeat;
+  opacity: .2;
   pointer-events: none;
 }
 @media (min-width: 900px) {
-  body.inner::before { background-size: 1000px; }
+  body.inner::before { background-size: 1100px auto; }
 }
 
 .page-head {
