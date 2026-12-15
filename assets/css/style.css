@@ -285,6 +285,75 @@ body.inner::before {
 }
 .placeholder strong { display: block; color: var(--green); font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
 
+/* ---------- การ์ดประวัติ (ข้อ 02) ---------- */
+.page-intro { margin: 0 0 20px; color: var(--muted); text-align: center; }
+.profiles { display: grid; gap: 20px; }
+.profile {
+  background: rgba(255, 253, 248, .94);
+  border: 1px solid rgba(184, 145, 58, .3);
+  border-radius: 20px;
+  padding: clamp(16px, 4.5vw, 28px);
+  box-shadow: 0 8px 28px rgba(20, 50, 31, .06);
+}
+.profile__top {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  gap: clamp(14px, 4vw, 28px);
+}
+.profile__pics { display: grid; gap: 10px; align-content: start; }
+.profile__pic {
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+}
+.profile__pic.is-main { aspect-ratio: 3 / 4; }
+.profile__pic.is-before { aspect-ratio: 4 / 3; }
+.profile__pic.is-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 8px;
+  font-size: 12px; line-height: 1.4; text-align: center;
+  color: var(--muted);
+  background: #f1e8d4;
+}
+.profile__pic.is-before.is-empty { background: #eef0ea; }
+.profile__icon {
+  width: 30px; height: 30px;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.profile__pic.is-before .profile__icon { width: 22px; height: 22px; background: var(--green); }
+.profile__name {
+  margin: 0;
+  font-family: var(--serif); font-weight: 600;
+  font-size: clamp(20px, 5.4vw, 26px); line-height: 1.35;
+  color: var(--green);
+}
+.profile__dhamma {
+  margin: 2px 0 0; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(184, 145, 58, .3);
+  font-size: 14px; color: var(--muted);
+}
+.profile__list { margin: 10px 0 0; display: grid; gap: 8px; }
+.profile__row dt { font-size: 13px; color: var(--gold); line-height: 1.4; }
+.profile__row dt small { display: inline-block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.profile__pictext span, .profile__quote p:first-child span { display: inline-block; white-space: nowrap; }
+.profile__row dd { margin: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.profile__contact { display: grid; font-size: 14px !important; }
+.profile__empty { color: rgba(110, 110, 100, .55); }
+.profile__quote {
+  margin: 18px 0 0; padding-top: 16px;
+  border-top: 1px solid rgba(184, 145, 58, .3);
+  text-align: center;
+}
+.profile__quote p { margin: 0; }
+.profile__quote p:first-child {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(16px, 4.4vw, 19px); color: var(--green); line-height: 1.5;
+}
+.profile__answer { margin-top: 6px !important; font-size: 14px; color: var(--muted); }
+
 @media (prefers-reduced-motion: reduce) {
   .menu, .menu__list a { transition: none; }
 }
