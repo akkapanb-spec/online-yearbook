@@ -22,7 +22,10 @@
         const m = {};
         Object.keys(blank).forEach((k) => { m[k] = ''; });
         Object.assign(m, r.data || {});
-        if (m.birthday) m.birthday = window.YB.thaiDate(m.birthday);
+        if (m.birthday) {
+          const age = window.YB.age(m.birthday);
+          m.birthday = window.YB.thaiDate(m.birthday) + (age !== null ? ` (อายุ ${age} ปี)` : '');
+        }
         if (!m.name && !isElderPage) m.name = blank.name || '';
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
         m.key = r.code.toLowerCase();
@@ -38,6 +41,8 @@
   const row = (label, v) => `<div class="profile__row"><dt>${label}</dt><dd>${val(v)}</dd></div>`;
 
   const isElder = window.PROFILE_KIND === 'elder';
+  const ICON_PHONE = '<svg class="contact__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2e9b4f"/><path fill="#fff" d="M12.1 8.6c.5-.2 1 0 1.3.4l1.6 2.6c.3.5.2 1.1-.2 1.5l-1.2 1.1c.8 1.7 2.2 3.1 3.9 3.9l1.1-1.2c.4-.4 1-.5 1.5-.2l2.6 1.6c.4.3.6.8.4 1.3l-.6 1.9c-.2.6-.8 1-1.4 1C14.6 22.2 9.8 17.4 9.4 10.9c0-.6.4-1.2 1-1.4z"/></svg>';
+  const ICON_LINE = '<svg class="contact__icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#06c755"/><path fill="#fff" d="M16 7.5c-5.2 0-9.4 3.4-9.4 7.6 0 3.8 3.3 6.9 7.8 7.5.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.4c1.4-1.5 2-3 2-4.7 0-4.2-4.2-7.6-9.3-7.6z"/><path fill="#06c755" d="M11 17.4h-1.9v-4.1a.4.4 0 0 0-.8 0v4.5c0 .2.2.4.4.4H11a.4.4 0 0 0 0-.8zm1.6-4.5a.4.4 0 0 0-.4.4v4.5a.4.4 0 0 0 .8 0v-4.5a.4.4 0 0 0-.4-.4zm4.6 0a.4.4 0 0 0-.4.4v2.8l-2.3-3a.4.4 0 0 0-.7.2v4.5a.4.4 0 0 0 .8 0V15l2.3 3.1c.1.1.2.2.3.2h.1a.4.4 0 0 0 .3-.4v-4.5a.4.4 0 0 0-.4-.4zm4.1 3.6h-1.9v-.9h1.9a.4.4 0 0 0 0-.8h-1.9v-.9h1.9a.4.4 0 0 0 0-.8H19a.4.4 0 0 0-.4.4v4.5c0 .2.2.4.4.4h2.3a.4.4 0 0 0 0-.8z"/></svg>';
   const editLink = (m) => m.key ? `<a class="profile__edit" href="../entry/?c=${encodeURIComponent(m.key.toUpperCase())}">✎ กรอก / แก้ไขประวัตินี้</a>` : '';
   window.PROFILES.forEach((m, i) => { m.code = m.code || ''; m.id = m.key || (m.code ? m.code.replace(/\s+/g, '').toLowerCase() : 'p' + (i + 1)); });
 
@@ -88,8 +93,12 @@
             <div class="profile__row">
               <dt>ช่องทางติดต่อ <small>(ตามความสมัครใจ)</small></dt>
               <dd class="profile__contact">
-                <span>โทร.: ${val(m.phone)}</span>
-                <span>ไอดีไลน์: ${val(m.line)}</span>
+                ${m.phone
+                  ? `<a class="contact contact--phone" href="tel:${esc(String(m.phone).replace(/[^\d+]/g, ''))}" aria-label="โทร ${esc(m.phone)}">${ICON_PHONE}<span>${esc(m.phone)}</span></a>`
+                  : `<span class="contact is-empty">${ICON_PHONE}<span class="profile__empty">…</span></span>`}
+                ${m.line
+                  ? `<button type="button" class="contact contact--line" data-copy="${esc(m.line)}" aria-label="คัดลอกไอดีไลน์ ${esc(m.line)}">${ICON_LINE}<span>${esc(m.line)}</span></button>`
+                  : `<span class="contact is-empty">${ICON_LINE}<span class="profile__empty">…</span></span>`}
               </dd>
             </div>
           </dl>
@@ -101,6 +110,50 @@
       </blockquote>
       ${editLink(m)}
     </article>`).join('');
+
+  // แตะไอคอนไลน์ = คัดลอกไอดี
+  const toast = (text) => {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = text;
+    t.classList.add('is-on');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove('is-on'), 2200);
+  };
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  };
+  list.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (b) {
+      const ok = await copy(b.dataset.copy);
+      toast(ok ? `คัดลอกไอดีไลน์ “${b.dataset.copy}” แล้ว` : `ไอดีไลน์: ${b.dataset.copy}`);
+      return;
+    }
+    // แตะรูป = ดูภาพใหญ่
+    const img = e.target.closest('img.profile__pic');
+    if (img) {
+      const box = document.createElement('div');
+      box.className = 'lightbox';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-label', img.alt);
+      box.innerHTML = `<img src="${img.src}" alt="${esc(img.alt)}"><button type="button" class="lightbox__close" aria-label="ปิด">×</button>`;
+      const close = () => { box.remove(); document.body.classList.remove('no-scroll'); document.removeEventListener('keydown', onKey); };
+      const onKey = (ev) => { if (ev.key === 'Escape') close(); };
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(box);
+      document.body.classList.add('no-scroll');
+    }
+  });
 
   // แสดงประวัติทีละรูป พร้อมปุ่ม ก่อนหน้า / ถัดไป (จำหน้าไว้ในลิงก์ เช่น #m5)
   const cards = [...list.querySelectorAll('.profile')];
