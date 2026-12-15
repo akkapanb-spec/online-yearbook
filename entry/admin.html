@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>ผู้ดูแล · ลิงก์กรอกประวัติ</title>
+  <meta name="theme-color" content="#1f4a37">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="inner entry">
+  <header class="page-head">
+    <div class="page-head__bar">
+      <a class="page-head__back" href="../index.html">← หน้าปก</a>
+    </div>
+    <h1><span>ลิงก์กรอกประวัติ (ผู้ดูแล)</span></h1>
+  </header>
+
+  <main class="page-body">
+    <form class="entry-card" id="login" hidden>
+      <label class="field"><span>รหัสผู้ดูแล</span><input name="key" autocomplete="off" required></label>
+      <button class="btn-main" type="submit">เข้าสู่ระบบ</button>
+      <p class="entry-msg" id="login-msg" role="alert"></p>
+    </form>
+    <div id="admin" hidden>
+      <p class="entry-note">ส่งลิงก์ให้แต่ละท่านทางไลน์ ลิงก์ของใครใช้แก้ได้เฉพาะประวัติของคนนั้น ✓ = กรอกแล้ว</p>
+      <div id="lists"></div>
+      <p class="entry-msg" id="admin-msg" role="status"></p>
+    </div>
+  </main>
+
+  <script src="../assets/js/yearbook-db.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

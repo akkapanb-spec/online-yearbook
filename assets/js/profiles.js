@@ -3,18 +3,38 @@
  * ข้อมูลมาจาก window.PROFILES ในไฟล์ข้อมูลของแต่ละหน้า
  * หน้าพระเถรานุเถระใช้แบบฟอร์มของตัวเอง (window.PROFILE_KIND = 'elder')
  */
-(function () {
+(async function () {
   const list = document.getElementById('profiles');
   if (!list) return;
+
+  // ดึงข้อมูลล่าสุดจากฐานข้อมูล ถ้าต่อไม่ได้ใช้ข้อมูลในไฟล์แทน
+  const section = list.dataset.section;
+  if (section && window.YB) {
+    list.innerHTML = '<p class="profiles__loading">กำลังโหลดข้อมูล…</p>';
+    const rows = await window.YB.load(`select=code,sort,data&section=eq.${section}&order=sort`);
+    if (rows && rows.length) {
+      const blank = window.PROFILES[0] || {};
+      const isElderPage = window.PROFILE_KIND === 'elder';
+      window.PROFILES = rows.map((r) => {
+        const m = {};
+        Object.keys(blank).forEach((k) => { m[k] = ''; });
+        Object.assign(m, r.data || {});
+        if (!m.name && !isElderPage) m.name = blank.name || '';
+        m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
+        m.key = r.code.toLowerCase();
+        return m;
+      });
+    }
+  }
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const val = (v) => v ? esc(v) : '<span class="profile__empty">…</span>';
   const pic = (src, label, cls, text) => src
-    ? `<img class="profile__pic ${cls}" src="../images/${esc(src)}" alt="${label}" loading="lazy">`
+    ? `<img class="profile__pic ${cls}" src="${/^https:\/\//.test(src) ? esc(src) : '../images/' + esc(src)}" alt="${label}" loading="lazy">`
     : `<div class="profile__pic ${cls} is-empty"><span class="profile__icon" aria-hidden="true"></span><span class="profile__pictext">${text}</span></div>`;
   const row = (label, v) => `<div class="profile__row"><dt>${label}</dt><dd>${val(v)}</dd></div>`;
 
   const isElder = window.PROFILE_KIND === 'elder';
-  window.PROFILES.forEach((m, i) => { m.code = m.code || ''; m.id = m.code ? m.code.replace(/\s+/g, '').toLowerCase() : 'p' + (i + 1); });
+  window.PROFILES.forEach((m, i) => { m.code = m.code || ''; m.id = m.key || (m.code ? m.code.replace(/\s+/g, '').toLowerCase() : 'p' + (i + 1)); });
 
   // แบบฟอร์มพระเถรานุเถระ
   const elderCard = (m) => `

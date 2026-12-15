@@ -2,10 +2,18 @@
  * ข้อมูลประวัติพระนวกโพธิ
  * เพิ่มท่านใหม่: คัดลอกวงเล็บปีกกา { ... } หนึ่งชุด แล้วแก้ข้อมูล
  * ภาพ: ใส่ไฟล์ไว้ที่ images/nawaka/ แล้วใส่ชื่อไฟล์ เช่น photo: 'nawaka/01-robe.jpg'
- * code คือรหัสที่แสดงเหนือรูป (M 1 ถึง M 39)
+ * code คือรหัสที่แสดงเหนือรูป (A เป็นลำดับแรก แล้วตามด้วย M 1 ถึง M 39)
  * ช่องไหนยังไม่มีข้อมูล ปล่อยว่าง '' ได้ ระบบจะแสดงเป็นช่องรอกรอก
  */
 window.PROFILES = [
+  {
+    code: 'A', name: 'พระ …', dhammaName: '',
+    photo: '', photoBefore: '',
+    formerName: '', nickname: '', birthday: '', hometown: '',
+    occupation: '', inspiration: '',
+    phone: '', line: '',
+    quote: ''
+  },
   {
     code: 'M 1', name: 'พระ …', dhammaName: '',
     photo: '', photoBefore: '',
