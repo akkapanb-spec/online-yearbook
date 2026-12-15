@@ -52,7 +52,7 @@
           ${pic(m.photo, 'ภาพถ่ายพระเถระคู่กับเครื่องยศสมณศักดิ์', 'is-main', '<span>ภาพถ่ายพระเถระ</span><span>คู่กับเครื่องยศ</span><span>สมณศักดิ์</span>')}
         </div>
         <div class="profile__info">
-          <h2 class="profile__name">${esc(m.rank || m.name || 'พระ …')}</h2>
+          <h2 class="profile__name fit">${esc(m.rank || m.name || 'พระ …')}</h2>
           <dl class="profile__list">
             ${row('สมณศักดิ์ / ราชทินนาม <small>(ถ้ามี)</small>', m.rank)}
             ${row('ชื่อและฉายาทางธรรม', m.name)}
@@ -78,8 +78,8 @@
           ${pic(m.photoBefore, 'ภาพก่อนอุปสมบท', 'is-before', '<span>ภาพก่อน</span><span>อุปสมบท</span>')}
         </div>
         <div class="profile__info">
-          <h2 class="profile__name">${val(m.name)}</h2>
-          <p class="profile__dhamma">ฉายาทางธรรม: ${val(m.dhammaName)}</p>
+          <h2 class="profile__name fit">${val(m.name)}</h2>
+          <p class="profile__dhamma"><span class="profile__dhamma-label">ฉายาทางธรรม</span><span class="profile__dhamma-name fit">${val(m.dhammaName)}</span></p>
           <dl class="profile__list">
             ${row('ชื่อ–นามสกุลเดิม', m.formerName)}
             ${row('ชื่อเล่น', m.nickname)}
@@ -158,10 +158,25 @@
   const count = pager.querySelector('.pager__count');
   const [prev, next] = pager.querySelectorAll('.pager__btn');
   let cur = 0;
+  // ย่อขนาดตัวอักษรอัตโนมัติให้ชื่อพอดีหนึ่งบรรทัด
+  const fit = (card) => {
+    card.querySelectorAll('.fit').forEach((el) => {
+      el.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const min = 12;
+      while (el.scrollWidth > el.clientWidth + 1 && size > min) {
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+      }
+    });
+  };
+  window.addEventListener('resize', () => { if (cards[cur]) fit(cards[cur]); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (cards[cur]) fit(cards[cur]); });
   const show = (i, scroll) => {
     cur = Math.max(0, Math.min(cards.length - 1, i));
     cards.forEach((c, n) => { c.hidden = n !== cur; });
     count.textContent = `${cur + 1} / ${cards.length}`;
+    fit(cards[cur]);
     prev.disabled = cur === 0;
     next.disabled = cur === cards.length - 1;
     if (scroll) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
