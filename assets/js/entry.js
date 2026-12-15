@@ -1,5 +1,6 @@
 /*
- * หน้ากรอกประวัติ: เปิดด้วยลิงก์ส่วนตัว entry/?c=M5&k=รหัสแก้ไข
+ * หน้ากรอกประวัติ: ทุกท่านกรอกเองได้ ไม่ต้องใช้รหัส
+ * entry/ = เลือกหัวข้อและรายชื่อ, entry/?s=nawaka = เปิดหัวข้อนั้น, entry/?c=M5 = เปิดแบบฟอร์มของ M 5 เลย
  * ข้อความและรูปถูกส่งไปเก็บที่ Supabase ผ่านฟังก์ชัน yearbook-save
  */
 (function () {
@@ -44,7 +45,6 @@
 
   const params = new URLSearchParams(location.search);
   let code = (params.get('c') || '').replace(/\s+/g, '').toUpperCase();
-  let key = (params.get('k') || '').trim();
   let section = '';
   const photos = {}; // รูปใหม่ที่เลือก (data URL) หรือ null = ลบ
 
@@ -86,7 +86,7 @@
           ? `<textarea name="${x.f}" rows="3" placeholder="${esc(x.hint || '')}">${esc(data[x.f])}</textarea>`
           : `<input name="${x.f}" type="${x.type || 'text'}" value="${esc(data[x.f])}" placeholder="${esc(x.hint || '')}">`}
       </label>`).join('');
-    $('login').hidden = true;
+    $('pick').hidden = true;
     $('entry').hidden = false;
     const v = $('view');
     v.href = '../' + YB.sections[section].page + '#' + code.toLowerCase();
@@ -117,25 +117,56 @@
 
   const open = async () => {
     section = YB.sectionOf(code);
-    if (!section) throw new Error('ไม่พบรหัสนี้ กรุณาตรวจสอบรหัสประจำตัว');
-    await YB.call({ action: 'check', code, key }).catch(() => { throw new Error('รหัสแก้ไขไม่ถูกต้อง กรุณาตรวจสอบกับผู้ดูแล'); });
+    if (!section) throw new Error('ไม่พบรหัสนี้');
     const rows = await YB.load(`select=code,data&code=eq.${encodeURIComponent(code)}`);
     if (!rows) throw new Error('เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
-    if (!rows.length) throw new Error('ไม่พบรหัสนี้ กรุณาตรวจสอบรหัสประจำตัว');
+    if (!rows.length) throw new Error('ไม่พบรหัสนี้');
+    $('pick').hidden = true;
     showForm(rows[0].data || {});
+    window.scrollTo(0, 0);
   };
 
-  const login = $('login');
-  login.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    code = login.code.value.replace(/\s+/g, '').toUpperCase();
-    key = login.key.value.trim();
-    $('login-msg').textContent = 'กำลังตรวจสอบ…';
-    try {
-      await open();
-      history.replaceState(null, '', `?c=${encodeURIComponent(code)}&k=${encodeURIComponent(key)}`);
-    } catch (err) { $('login-msg').textContent = err.message; }
+  // หน้าเลือกรายชื่อ
+  const show = (c) => c.replace(/^([A-Z])(\d)/, '$1 $2');
+  let all = null;
+  const pickSection = (s) => {
+    $('tabs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.s === s)));
+    const rows = all.filter((p) => p.section === s);
+    $('people').innerHTML = rows.map((p) => {
+      const d = p.data || {};
+      const name = d.rank || d.name || '';
+      const done = (d.name || d.rank) && d.photo;
+      return `<a class="entry-person${done ? ' is-done' : ''}" href="?c=${encodeURIComponent(p.code)}" data-c="${esc(p.code)}">
+        <span class="entry-person__code">${esc(show(p.code))}</span>
+        <span class="entry-person__name">${esc(name || 'ยังไม่ได้กรอก')}</span>
+        ${done ? '<span class="entry-person__ok" aria-label="กรอกแล้ว">✓</span>' : ''}
+      </a>`;
+    }).join('');
+  };
+  const openPicker = async () => {
+    $('pick').hidden = false;
+    $('pick-msg').textContent = 'กำลังโหลดรายชื่อ…';
+    all = await YB.load('select=code,section,sort,data&order=sort');
+    if (!all) { $('pick-msg').textContent = 'เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'; return; }
+    $('pick-msg').textContent = '';
+    $('tabs').innerHTML = Object.keys(YB.sections).map((s) =>
+      `<button type="button" role="tab" data-s="${s}">${esc(YB.sections[s].title)}</button>`).join('');
+    const want = params.get('s');
+    pickSection(YB.sections[want] ? want : 'nawaka');
+  };
+  $('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-s]');
+    if (b) pickSection(b.dataset.s);
   });
+  $('people').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-c]');
+    if (!a) return;
+    e.preventDefault();
+    code = a.dataset.c;
+    history.pushState(null, '', `?c=${encodeURIComponent(code)}`);
+    open().catch((err) => { $('pick-msg').textContent = err.message; });
+  });
+  window.addEventListener('popstate', () => location.reload());
 
   $('entry').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -147,7 +178,7 @@
     msg.textContent = 'กำลังบันทึก…';
     $('view').hidden = true;
     try {
-      await YB.call({ action: 'save', code, key, data, photos });
+      await YB.call({ action: 'save', code, data, photos });
       Object.keys(photos).forEach((k) => delete photos[k]);
       msg.textContent = 'บันทึกเรียบร้อยแล้ว ขออนุโมทนาครับ 🙏';
       $('view').hidden = false;
@@ -157,14 +188,9 @@
     btn.disabled = false;
   });
 
-  if (code && key) {
-    open().catch((err) => {
-      login.hidden = false;
-      login.code.value = code;
-      login.key.value = key;
-      $('login-msg').textContent = err.message;
-    });
+  if (code) {
+    open().catch((err) => { openPicker(); $('pick-msg').textContent = err.message; });
   } else {
-    login.hidden = false;
+    openPicker();
   }
 })();

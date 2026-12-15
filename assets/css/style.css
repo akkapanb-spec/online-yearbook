@@ -644,11 +644,23 @@ body.inner::before {
 .btn-text { font: inherit; font-size: .9rem; background: none; border: 0; padding: 4px 0; color: var(--gold); cursor: pointer; text-decoration: underline; }
 .entry-msg { margin: 0; min-height: 1.4em; color: var(--green); font-weight: 500; }
 .entry-view { color: var(--green); font-weight: 500; }
-.admin-sec { margin: 28px 0 36px; }
-.admin-sec h2 { font-family: var(--serif); color: var(--green); font-size: 1.3rem; margin: 0 0 10px; }
-.admin-sec h2 small { font-family: var(--sans); color: var(--muted); font-size: .9rem; font-weight: 400; margin-left: 8px; }
-.admin-list { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid rgba(184, 145, 58, .25); }
-.admin-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid rgba(184, 145, 58, .25); }
-.admin-list__code { font-weight: 600; color: var(--green); min-width: 48px; }
-.admin-list__name { flex: 1; min-width: 120px; }
-.admin-list__btns { display: flex; gap: 14px; }
+.entry-cta { text-align: center; margin: -8px 0 22px; }
+.entry-cta .btn-line { text-decoration: none; }
+.profile__edit { display: block; text-align: right; margin-top: 14px; font-size: .9rem; color: var(--gold); }
+.entry-back { color: var(--muted); font-size: .95rem; }
+.entry-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.entry-tabs button {
+  font: inherit; cursor: pointer; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--green); background: transparent; color: var(--green);
+}
+.entry-tabs button[aria-selected="true"] { background: var(--green); color: var(--white); }
+.entry-people { display: grid; gap: 0; border-top: 1px solid rgba(184, 145, 58, .25); }
+.entry-person {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 4px; text-decoration: none;
+  border-bottom: 1px solid rgba(184, 145, 58, .25);
+}
+.entry-person__code { font-weight: 600; color: var(--green); min-width: 48px; }
+.entry-person__name { flex: 1; }
+.entry-person:not(.is-done) .entry-person__name { color: var(--muted); }
+.entry-person__ok { color: var(--green); font-weight: 600; }
