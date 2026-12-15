@@ -20,23 +20,23 @@
   </header>
 
   <main class="page-body">
-    <!-- ขั้นที่ 1: ใส่รหัส (ถ้าเปิดจากลิงก์ส่วนตัวจะข้ามไปเลย) -->
-    <form class="entry-card" id="login" hidden>
-      <p class="entry-note">ใส่รหัสประจำตัว (เช่น M 5) และรหัสแก้ไขที่ได้รับจากผู้ดูแล</p>
-      <label class="field"><span>รหัสประจำตัว</span><input name="code" autocomplete="off" placeholder="เช่น M 5" required></label>
-      <label class="field"><span>รหัสแก้ไข</span><input name="key" autocomplete="off" required></label>
-      <button class="btn-main" type="submit">เข้าสู่หน้ากรอกประวัติ</button>
-      <p class="entry-msg" id="login-msg" role="alert"></p>
-    </form>
+    <!-- ขั้นที่ 1: เลือกหัวข้อและรายชื่อของตัวเอง (ถ้าเปิดจากปุ่มบนการ์ดจะข้ามไปเลย) -->
+    <section class="entry-card" id="pick" hidden>
+      <p class="entry-note">เลือกหัวข้อ แล้วแตะรหัสหรือชื่อของท่านเพื่อกรอกประวัติ</p>
+      <div class="entry-tabs" id="tabs" role="tablist"></div>
+      <div class="entry-people" id="people"></div>
+      <p class="entry-msg" id="pick-msg" role="status"></p>
+    </section>
 
     <!-- ขั้นที่ 2: แบบฟอร์ม -->
     <form class="entry-card" id="entry" hidden>
       <p class="entry-who"><span class="profile__code" id="who-code"></span><span id="who-section"></span></p>
-      <p class="entry-note">กรอกเฉพาะช่องที่ต้องการ แล้วกด “บันทึก” กลับมาแก้ไขได้ทุกเมื่อด้วยลิงก์เดิม</p>
+      <p class="entry-note">กรอกเฉพาะช่องที่ต้องการ แล้วกด “บันทึก” กลับมาแก้ไขได้ทุกเมื่อ</p>
       <div id="fields"></div>
       <button class="btn-main" type="submit" id="save">บันทึก</button>
       <p class="entry-msg" id="entry-msg" role="status"></p>
       <a class="entry-view" id="view" hidden>ดูประวัติบนเว็บ →</a>
+      <a class="entry-back" id="back" href="./">← เลือกรายชื่ออื่น</a>
     </form>
   </main>
 

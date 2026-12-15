@@ -1,5 +1,5 @@
 // บันทึกข้อมูลหนังสือรุ่นออนไลน์ (ข้อความ + รูป) ลง Supabase
-// ทุกคนมีรหัสแก้ไขของตัวเอง (yb_keys) ผู้ดูแลมีรหัสผู้ดูแล (yb_admin) แก้ได้ทุกคน
+// ทุกคนกรอกประวัติของตัวเองได้โดยไม่ต้องใช้รหัส (ตามที่เจ้าของโครงการต้องการ)
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
@@ -84,7 +84,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "save") {
-      if (!(await canEdit(code, key))) return json({ error: "รหัสไม่ถูกต้อง" }, 403);
+      if (typeof code !== "string" || !code) return json({ error: "ไม่พบรายชื่อ" }, 400);
       const { data: row } = await db.from("yb_people").select("section,data").eq("code", code).single();
       if (!row) return json({ error: "ไม่พบรายชื่อ" }, 404);
       const spec = FIELDS[row.section];

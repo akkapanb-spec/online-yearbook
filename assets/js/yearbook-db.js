@@ -6,7 +6,6 @@
 window.YB = {
   url: 'https://xatietwazvszxtahekmv.supabase.co',
   key: 'sb_publishable__Q7rL45E7_TRxBZmGyTFhA_DIEfyXOF',
-  entryBase: 'https://akkapanb-spec.github.io/online-yearbook/entry/',
   sections: {
     elders: { prefix: 'T', title: 'พระเถรานุเถระ', page: 'sections/elders.html' },
     nawaka: { prefix: 'M', title: 'พระนวกโพธิ', page: 'sections/nawaka-bodhi.html' },

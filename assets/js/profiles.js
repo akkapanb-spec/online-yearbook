@@ -13,6 +13,9 @@
     list.innerHTML = '<p class="profiles__loading">กำลังโหลดข้อมูล…</p>';
     const rows = await window.YB.load(`select=code,sort,data&section=eq.${section}&order=sort`);
     if (rows && rows.length) {
+      // ปุ่มกรอกประวัติด้วยตนเอง (แสดงเฉพาะเมื่อเชื่อมต่อฐานข้อมูลได้)
+      const intro = document.querySelector('.page-intro');
+      if (intro) intro.insertAdjacentHTML('afterend', `<p class="entry-cta"><a class="btn-line" href="../entry/?s=${section}">✎ กรอก / แก้ไขประวัติของท่าน</a></p>`);
       const blank = window.PROFILES[0] || {};
       const isElderPage = window.PROFILE_KIND === 'elder';
       window.PROFILES = rows.map((r) => {
@@ -34,6 +37,7 @@
   const row = (label, v) => `<div class="profile__row"><dt>${label}</dt><dd>${val(v)}</dd></div>`;
 
   const isElder = window.PROFILE_KIND === 'elder';
+  const editLink = (m) => m.key ? `<a class="profile__edit" href="../entry/?c=${encodeURIComponent(m.key.toUpperCase())}">✎ กรอก / แก้ไขประวัตินี้</a>` : '';
   window.PROFILES.forEach((m, i) => { m.code = m.code || ''; m.id = m.key || (m.code ? m.code.replace(/\s+/g, '').toLowerCase() : 'p' + (i + 1)); });
 
   // แบบฟอร์มพระเถรานุเถระ
@@ -59,6 +63,7 @@
       <div class="profile__group">
         ${pic(m.photoGroup, 'ภาพหมู่พระเถระกับคณะสงฆ์', 'is-group', '<span>ภาพหมู่พระเถระ</span><span>กับคณะสงฆ์</span>')}
       </div>
+      ${editLink(m)}
     </article>`;
 
   list.innerHTML = window.PROFILES.map((m) => isElder ? elderCard(m) : `
@@ -93,6 +98,7 @@
         <p><span>“สิ่งที่มีค่าที่สุด</span><span>ที่ได้รับจาก</span><span>การเดินทางครั้งนี้…”</span></p>
         <p class="profile__answer">${m.quote ? esc(m.quote) : 'ข้อความจากเจ้าของประวัติ'}</p>
       </blockquote>
+      ${editLink(m)}
     </article>`).join('');
 
   // แสดงประวัติทีละรูป พร้อมปุ่ม ก่อนหน้า / ถัดไป (จำหน้าไว้ในลิงก์ เช่น #m5)
