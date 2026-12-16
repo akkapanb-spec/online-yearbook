@@ -797,3 +797,20 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .fb-photos { display: flex; flex-direction: column; gap: 8px; }
 .fb-item__pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 10px; }
 .fb-item__pics img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in; display: block; }
+/* 08 ตอบกลับความเห็น */
+.fb-item__acts { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.fb-reply-btn { border: 1px solid rgba(31, 74, 51, .25); background: #fff; color: var(--green); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.fb-reply-btn[aria-expanded="true"] { background: rgba(217, 191, 127, .2); }
+.fb-reply-btn b { color: var(--gold, #b8913a); margin-left: 2px; }
+.fb-replies { margin-top: 12px; padding: 4px 0 0 14px; border-left: 2px solid rgba(184, 145, 58, .35); display: flex; flex-direction: column; gap: 10px; }
+.fb-reply { background: rgba(217, 191, 127, .12); border-radius: 12px; padding: 10px 12px; }
+.fb-reply__msg { margin: 0; white-space: pre-wrap; }
+.fb-reply__meta { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.fb-reply__new { display: inline-block; background: #e0b547; color: var(--green-deep); font-size: 11px; font-weight: 600; padding: 0 8px; border-radius: 999px; }
+.fb-reply-form { display: flex; flex-direction: column; gap: 8px; }
+.fb-reply-form input, .fb-reply-form textarea { font: inherit; padding: 10px 12px; border: 1px solid rgba(184, 145, 58, .35); border-radius: 12px; background: #fff; }
+.fb-reply-form .btn-main { padding: 10px; font-size: 15px; }
+.fb-reply-form .entry-msg:empty { display: none; }
+.fb-item__foot { flex-wrap: wrap; }
+.fb-item__foot .fb-item__name { flex: 1 1 100%; }
+.fb-item__acts { margin-left: auto; flex-wrap: nowrap; }

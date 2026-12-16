@@ -16,7 +16,10 @@
   const STORE = 'yb-agreed';
   const agreed = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
   const saveAgreed = () => localStorage.setItem(STORE, JSON.stringify([...agreed]));
-  let all = [];
+  let all = []; // ความเห็นหลัก
+  let replies = {}; // คำตอบกลับ แยกตาม parent_id
+  const openForms = new Set(); // ความเห็นที่เปิดช่องตอบกลับอยู่
+  const drafts = {}; // ข้อความที่พิมพ์ค้างไว้ในช่องตอบกลับ
   let filter = '';
 
   const dateTh = (t) => {
@@ -37,6 +40,7 @@
       const k = KINDS[c.kind] || KINDS.comment;
       const on = agreed.has(c.id);
       const fresh = Date.now() - new Date(c.created_at) < YB.NEW_DAYS * 864e5;
+      const rs = replies[c.id] || [];
       return `<article class="fb-item is-${esc(c.kind)}" id="c-${Number(c.id)}">
         <header class="fb-item__head">
           <span class="fb-item__kind">${k.icon} ${k.label}${fresh ? ' <span class="profile__new">ใหม่</span>' : ''}</span>
@@ -46,10 +50,25 @@
         ${(c.photos || []).length ? `<div class="fb-item__pics">${c.photos.map((u, j) => `<img src="${esc(u)}" alt="รูปที่ ${j + 1}" loading="lazy">`).join('')}</div>` : ''}
         <footer class="fb-item__foot">
           <span class="fb-item__name">${c.name ? '— ' + esc(c.name) : '— ไม่ระบุชื่อ'}</span>
-          <button type="button" class="fb-agree${on ? ' is-on' : ''}" data-id="${c.id}" aria-pressed="${on}" aria-label="เห็นด้วย ${c.agrees} คน">
-            ${ICON_AGREE}<span>เห็นด้วย</span><b>${c.agrees}</b>
-          </button>
+          <span class="fb-item__acts">
+            <button type="button" class="fb-reply-btn" data-reply="${c.id}" aria-expanded="${openForms.has(c.id)}">💬 ตอบกลับ${rs.length ? ` <b>${rs.length}</b>` : ''}</button>
+            <button type="button" class="fb-agree${on ? ' is-on' : ''}" data-id="${c.id}" aria-pressed="${on}" aria-label="เห็นด้วย ${c.agrees} คน">
+              ${ICON_AGREE}<span>เห็นด้วย</span><b>${c.agrees}</b>
+            </button>
+          </span>
         </footer>
+        ${rs.length || openForms.has(c.id) ? `<div class="fb-replies">
+          ${rs.map((x) => `<div class="fb-reply" id="c-${Number(x.id)}">
+            <p class="fb-reply__msg">${esc(x.message)}</p>
+            <p class="fb-reply__meta">${x.name ? esc(x.name) : 'ไม่ระบุชื่อ'} · ${dateTh(x.created_at)}${Date.now() - new Date(x.created_at) < YB.NEW_DAYS * 864e5 ? ' <span class="fb-reply__new">ใหม่</span>' : ''}</p>
+          </div>`).join('')}
+          ${openForms.has(c.id) ? `<form class="fb-reply-form" data-parent="${c.id}">
+            <input name="name" maxlength="80" placeholder="ชื่อ (ไม่ใส่ก็ได้)" value="${esc((drafts[c.id] || {}).name || '')}">
+            <textarea name="message" rows="2" maxlength="1500" placeholder="พิมพ์ข้อความตอบกลับ">${esc((drafts[c.id] || {}).message || '')}</textarea>
+            <button class="btn-main" type="submit">ส่งคำตอบกลับ</button>
+            <p class="entry-msg" role="status"></p>
+          </form>` : ''}
+        </div>` : ''}
       </article>`;
     }).join('') : '<p class="profiles__loading">ยังไม่มีข้อความ เป็นคนแรกที่เขียนถึงกันได้เลย</p>';
   };
@@ -59,7 +78,13 @@
       headers: { apikey: YB.key, Authorization: `Bearer ${YB.key}` }, cache: 'no-store'
     }).then((x) => x.ok ? x.json() : null).catch(() => null);
     if (!r) { $('fb-list').innerHTML = '<p class="profiles__loading">เชื่อมต่อไม่ได้ กรุณาลองใหม่อีกครั้ง</p>'; return; }
-    all = r;
+    all = r.filter((c) => !c.parent_id);
+    replies = {};
+    r.filter((c) => c.parent_id).reverse().forEach((c) => { (replies[c.parent_id] = replies[c.parent_id] || []).push(c); });
+    // เปิดจากลิงก์คำตอบกลับ: ให้ไปที่ความเห็นหลักแทน
+    const m = /^#c-(\d+)$/.exec(location.hash);
+    const hit = m && r.find((c) => c.id === Number(m[1]));
+    if (hit && hit.parent_id) { try { history.replaceState(null, '', '#c-' + hit.parent_id); } catch (e) { /* ไม่เป็นไร */ } }
     render();
     goHash();
   };
@@ -150,6 +175,44 @@
     box.addEventListener('click', () => { box.remove(); document.body.classList.remove('no-scroll'); });
     document.body.appendChild(box);
     document.body.classList.add('no-scroll');
+  });
+
+  // ตอบกลับความเห็น
+  $('fb-list').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-reply]');
+    if (!b) return;
+    const id = Number(b.dataset.reply);
+    if (openForms.has(id)) openForms.delete(id); else openForms.add(id);
+    render();
+    const ta = document.querySelector(`.fb-reply-form[data-parent="${id}"] textarea`);
+    if (ta) ta.focus();
+  });
+  $('fb-list').addEventListener('input', (e) => {
+    const f = e.target.closest('.fb-reply-form');
+    if (f) drafts[f.dataset.parent] = { name: f.name.value, message: f.message.value };
+  });
+  $('fb-list').addEventListener('submit', async (e) => {
+    const f = e.target.closest('.fb-reply-form');
+    if (!f) return;
+    e.preventDefault();
+    const pid = Number(f.dataset.parent);
+    const out = f.querySelector('.entry-msg');
+    const message = f.message.value.trim();
+    if (message.length < 2) { out.textContent = 'กรุณาพิมพ์ข้อความ'; return; }
+    const btn = f.querySelector('button');
+    btn.disabled = true;
+    out.textContent = 'กำลังส่ง…';
+    try {
+      const parent = all.find((x) => x.id === pid);
+      const r = await YB.call({ action: 'comment', parent_id: pid, kind: parent ? parent.kind : 'comment', name: f.name.value, message });
+      (replies[pid] = replies[pid] || []).push(r.comment);
+      delete drafts[pid];
+      openForms.delete(pid);
+      render();
+    } catch (err) {
+      out.textContent = 'ส่งไม่สำเร็จ: ' + err.message;
+      btn.disabled = false;
+    }
   });
 
   const form = $('fb-form');
