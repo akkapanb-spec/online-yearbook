@@ -1,7 +1,7 @@
 /*
  * หัวข้อ 04 รอยทางแห่งศรัทธา: ไทม์ไลน์รายวัน แตะวันที่เพื่อดูรายละเอียด
  * เนื้อหาแต่ละวันใส่ใน DAYS (title = หัวเรื่อง/สถานที่, text = รายละเอียด, photos = รายการไฟล์รูป)
- * events = กิจกรรมในวันนั้น แสดงเป็นไทม์ไลน์แบบแผนที่ (เวลา ชื่อกิจกรรม สถานที่) แตะเพื่อดูรายละเอียด
+ * events = กิจกรรมในวันนั้น (caption = ข้อความใต้ภาพ) แสดงเป็นไทม์ไลน์แบบแผนที่ (เวลา ชื่อกิจกรรม สถานที่) แตะเพื่อดูรายละเอียด
  *   { time, title, place, map (คำค้นใน Google Maps), text, photos }
  * ลิงก์ของแต่ละวันคือ #day-1 … #day-18 และกิจกรรมคือ #day-2-1
  */
@@ -72,7 +72,17 @@
         { time: '18.00 น.', title: 'สวดมนต์ทำวัตรเย็น', place: 'ณ พระมหาธาตุเฉลิมราชศรัทธา วัดไทยกุสินาราเฉลิมราชย์', map: 'Wat Thai Kusinara Chalermraj, Kushinagar' }
       ]
     },
-    { date: '8 ธ.ค. 2569' },
+    {
+      date: '8 ธ.ค. 2569',
+      events: [
+        { time: '11.00 น.', title: 'พิธีถวายผ้าป่า และฉันภัตตาหารเพล', place: 'ณ วัดไทยนวราชรัตนาราม 960', map: 'วัดไทยนวราชรัตนาราม' },
+        {
+          time: '15.30 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ', place: 'ณ รามสถูป', map: 'Ramagrama Stupa, Nawalparasi, Nepal',
+          caption: 'โบราณสถานทางพุทธศาสนา เมืองปาราซี (Nawalparasi) ประเทศเนปาล ซึ่งเชื่อกันว่าเป็น 1 ใน 8 สถานที่บรรจุพระบรมสารีริกธาตุส่วนแบ่งหลังพุทธปรินิพพาน ที่ยังไม่ถูกขุดเปิดหรือรื้อย้ายพระบรมสารีริกธาตุในสมัยพระเจ้าอโศกมหาราช ต่างจากสถูปส่วนใหญ่ที่ถูกอัญเชิญไปสร้างใหม่ และตำนานพญานาครักษา'
+        },
+        { time: '19.00 น.', title: 'เดินทางถึง', place: 'ณ วัดไทยลุมพินี ประเทศเนปาล', map: 'Wat Thai Lumbini, Nepal' }
+      ]
+    },
     { date: '9 ธ.ค. 2569' },
     { date: '10 ธ.ค. 2569' },
     { date: '11 ธ.ค. 2569' },
@@ -127,6 +137,7 @@
   const MAX = 5;
   let photos = [];
   let curKey = '';
+  let curCaption = ''; // ข้อความใต้ภาพของกิจกรรมที่เปิดอยู่
 
   const loadPhotos = async (k) => {
     const YB = window.YB;
@@ -156,6 +167,7 @@
         <p class="jp__head">ภาพบรรยากาศ <span>${photos.length} / ${MAX}</span></p>
         ${photos.length ? `<div class="jp__grid">${photos.map((u, n) => `<span class="jp__item">
           <img src="${esc(u)}" alt="ภาพที่ ${n + 1}" loading="lazy"></span>`).join('')}</div>` : '<p class="jp__empty">ยังไม่มีภาพ</p>'}
+        ${curCaption ? `<p class="jp__caption">${esc(curCaption)}</p>` : ''}
         ${isOnline ? `<button type="button" class="jp__btn" data-jp="edit">${photos.length ? '✎ แก้ไขรูปภาพ' : '📷 เพิ่มรูปภาพ'}</button>` : ''}
         <p class="entry-msg" id="jp-msg" role="status"></p>`;
       return;
@@ -298,6 +310,7 @@
       root.innerHTML = eventDetail(i, j);
       window.scrollTo(0, 0);
       const k = curKey = keyOf(i, j);
+      curCaption = DAYS[i].events[j].caption || '';
       photos = [];
       loadPhotos(k).then((p) => {
         if (curKey !== k) return;
@@ -311,6 +324,7 @@
       curKey = '';
       if (!(DAYS[i].events || []).length) {
         const k = curKey = `d${i + 1}-day`;
+        curCaption = DAYS[i].caption || '';
         photos = [];
         loadPhotos(k).then((p) => {
           if (curKey !== k) return;
