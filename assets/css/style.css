@@ -876,3 +876,9 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .jp__empty { margin: 0; padding: 18px; text-align: center; color: var(--muted); border: 1px dashed rgba(184, 145, 58, .5); border-radius: 12px; }
 .jp__add { margin-top: 12px; }
 .jp .entry-msg:empty { display: none; }
+.jp__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(31, 74, 51, .3); background: #fff; color: var(--green); font: inherit; font-weight: 500; cursor: pointer; }
+.jp__actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 14px; }
+.jp__actions .jp__btn { margin-top: 0; }
+.jp__item.is-removed img { opacity: .3; filter: grayscale(1); }
+.jp__tag { position: absolute; left: 6px; bottom: 6px; background: #e0b547; color: var(--green-deep); font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+.jp__item.is-removed .jp__tag { background: #c0392b; color: #fff; }

@@ -120,16 +120,45 @@
       return (rows[0] && rows[0].photos) || [];
     } catch (e) { return null; }
   };
+  // แก้ไขรูป: เลือกเพิ่ม/ทำเครื่องหมายลบ แล้วกด "บันทึก" ทีเดียว
+  let editing = false;
+  let pending = []; // รูปใหม่ที่ยังไม่บันทึก (data URL)
+  let removing = new Set(); // รูปเดิมที่จะลบเมื่อบันทึก
+  let isOnline = false;
+  const left = () => MAX - (photos.length - removing.size) - pending.length;
   const renderPhotos = (online) => {
+    if (online !== undefined) isOnline = online;
     const box = document.getElementById('jp');
     if (!box) return;
+    const kept = photos.length - removing.size + pending.length;
+    if (!editing) {
+      box.innerHTML = `
+        <p class="jp__head">ภาพบรรยากาศ <span>${photos.length} / ${MAX}</span></p>
+        ${photos.length ? `<div class="jp__grid">${photos.map((u, n) => `<span class="jp__item">
+          <img src="${esc(u)}" alt="ภาพที่ ${n + 1}" loading="lazy"></span>`).join('')}</div>` : '<p class="jp__empty">ยังไม่มีภาพ</p>'}
+        ${isOnline ? `<button type="button" class="jp__btn" data-jp="edit">${photos.length ? '✎ แก้ไขรูปภาพ' : '📷 เพิ่มรูปภาพ'}</button>` : ''}
+        <p class="entry-msg" id="jp-msg" role="status"></p>`;
+      return;
+    }
     box.innerHTML = `
-      <p class="jp__head">ภาพบรรยากาศ <span>${photos.length} / ${MAX}</span></p>
-      ${photos.length ? `<div class="jp__grid">${photos.map((u, n) => `<span class="jp__item">
-        <img src="${esc(u)}" alt="ภาพที่ ${n + 1}" loading="lazy">
-        ${online ? `<button type="button" class="jp__del" data-del="${n}" aria-label="ลบภาพที่ ${n + 1}">×</button>` : ''}
-      </span>`).join('')}</div>` : '<p class="jp__empty">ยังไม่มีภาพ</p>'}
-      ${online && photos.length < MAX ? `<label class="fb-photos__add jp__add">📷 เพิ่มรูปภาพ (เหลือ ${MAX - photos.length} รูป)<input type="file" accept="image/*" multiple hidden id="jp-file"></label>` : ''}
+      <p class="jp__head">แก้ไขภาพบรรยากาศ <span>${kept} / ${MAX}</span></p>
+      <div class="jp__grid is-edit">
+        ${photos.map((u, n) => `<span class="jp__item${removing.has(u) ? ' is-removed' : ''}">
+          <img src="${esc(u)}" alt="ภาพที่ ${n + 1}">
+          <button type="button" class="jp__del" data-old="${n}" aria-label="${removing.has(u) ? 'เอาคืน' : 'ลบ'}ภาพที่ ${n + 1}">${removing.has(u) ? '↺' : '×'}</button>
+          ${removing.has(u) ? '<span class="jp__tag">จะลบ</span>' : ''}
+        </span>`).join('')}
+        ${pending.map((u, n) => `<span class="jp__item is-new">
+          <img src="${u}" alt="ภาพใหม่ ${n + 1}">
+          <button type="button" class="jp__del" data-new="${n}" aria-label="ไม่เอาภาพใหม่ ${n + 1}">×</button>
+          <span class="jp__tag">ใหม่</span>
+        </span>`).join('')}
+      </div>
+      ${left() > 0 ? `<label class="fb-photos__add jp__add">📷 เลือกรูปภาพ (เพิ่มได้อีก ${left()} รูป)<input type="file" accept="image/*" multiple hidden id="jp-file"></label>` : ''}
+      <div class="jp__actions">
+        <button type="button" class="btn-main" data-jp="save">💾 บันทึก</button>
+        <button type="button" class="jp__btn" data-jp="cancel">ยกเลิก</button>
+      </div>
       <p class="entry-msg" id="jp-msg" role="status"></p>`;
   };
   const shrink = (file) => new Promise((resolve, reject) => {
@@ -147,35 +176,52 @@
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้')); };
     img.src = url;
   });
-  const save = async (body, note) => {
+  const resetEdit = () => { editing = false; pending = []; removing = new Set(); };
+  const save = async () => {
     const msg = document.getElementById('jp-msg');
-    if (msg) msg.textContent = note;
+    if (!pending.length && !removing.size) { resetEdit(); renderPhotos(); return; }
+    document.querySelectorAll('#jp button').forEach((b) => { b.disabled = true; });
+    msg.textContent = 'กำลังบันทึก…';
     try {
-      const r = await window.YB.call({ action: 'journey', key: curKey, ...body });
+      const r = await window.YB.call({ action: 'journey', key: curKey, add: pending, remove: [...removing] });
       photos = r.photos || [];
-      renderPhotos(true);
+      resetEdit();
+      renderPhotos();
+      const m = document.getElementById('jp-msg');
+      if (m) m.textContent = 'บันทึกเรียบร้อยแล้ว';
     } catch (err) {
-      renderPhotos(true);
+      renderPhotos();
       const m = document.getElementById('jp-msg');
       if (m) m.textContent = 'บันทึกไม่สำเร็จ: ' + err.message;
     }
   };
   root.addEventListener('change', async (e) => {
     if (e.target.id !== 'jp-file') return;
-    const files = [...e.target.files].slice(0, MAX - photos.length);
+    const files = [...e.target.files].slice(0, left());
     if (!files.length) return;
     const msg = document.getElementById('jp-msg');
     msg.textContent = 'กำลังเตรียมรูป…';
-    const add = [];
-    for (const f of files) { try { add.push(await shrink(f)); } catch (err) { /* ข้ามรูปที่เปิดไม่ได้ */ } }
-    if (add.length) save({ add }, `กำลังอัปโหลด ${add.length} รูป…`);
+    for (const f of files) { try { pending.push(await shrink(f)); } catch (err) { /* ข้ามรูปที่เปิดไม่ได้ */ } }
+    renderPhotos();
   });
   root.addEventListener('click', (e) => {
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      if (window.confirm('ลบภาพนี้ใช่ไหม')) save({ remove: [photos[Number(del.dataset.del)]] }, 'กำลังลบภาพ…');
+    const act = e.target.closest('[data-jp]');
+    if (act) {
+      const a = act.dataset.jp;
+      if (a === 'edit') { editing = true; renderPhotos(); }
+      if (a === 'cancel') { resetEdit(); renderPhotos(); }
+      if (a === 'save') save();
       return;
     }
+    const oldB = e.target.closest('[data-old]');
+    if (oldB) {
+      const u = photos[Number(oldB.dataset.old)];
+      if (removing.has(u)) { if (left() > 0) removing.delete(u); } else removing.add(u);
+      renderPhotos();
+      return;
+    }
+    const newB = e.target.closest('[data-new]');
+    if (newB) { pending.splice(Number(newB.dataset.new), 1); renderPhotos(); return; }
     const img = e.target.closest('.jp__item img');
     if (!img) return;
     const box = document.createElement('div');
@@ -224,6 +270,7 @@
   };
 
   const show = () => {
+    resetEdit();
     const m = /^#day-(\d+)(?:-(\d+))?$/.exec(location.hash);
     const i = m ? Number(m[1]) - 1 : -1;
     const j = m && m[2] ? Number(m[2]) - 1 : -1;
