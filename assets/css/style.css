@@ -778,3 +778,10 @@ img.profile__pic { cursor: zoom-in; }
 .fb-agree.is-on { background: var(--green); color: var(--white); border-color: var(--green); }
 /* รูปที่ 2 (ภาพก่อนบวช) และภาพหมู่: กรอบปรับตามสัดส่วนรูปจริง แสดงเต็มภาพไม่ตัด */
 img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; height: auto; object-fit: contain; }
+
+/* แจ้งเตือนความคิดเห็นใหม่ */
+.updates__code.is-note { background: var(--gold-soft); color: var(--green); }
+.menu__new { display: inline-block; white-space: nowrap; margin-left: 8px; vertical-align: middle; background: #e0b547; color: #fff; font-family: var(--sans, inherit); font-size: 12px; font-weight: 600; line-height: 1.5; padding: 1px 9px; border-radius: 999px; }
+.fb-item { scroll-margin-top: 90px; transition: box-shadow .4s, border-color .4s; }
+.fb-item.is-focus { box-shadow: 0 0 0 3px rgba(224, 181, 71, .55); }
+.fb-item__kind .profile__new { position: static; display: inline-block; margin-left: 6px; padding: 0 9px; box-shadow: none; vertical-align: middle; }

@@ -35,11 +35,11 @@ window.YB = {
     return a >= 0 && a < 130 ? a : null;
   },
   // อ่านรายชื่อจากฐานข้อมูล (คืนค่า null ถ้าต่อไม่ได้ เช่น เปิดในที่ที่ไม่มีอินเทอร์เน็ต)
-  async load(query, ms) {
+  async load(query, ms, table) {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), ms || 6000);
     try {
-      const r = await fetch(`${this.url}/rest/v1/yb_people?${query}`, {
+      const r = await fetch(`${this.url}/rest/v1/${table || 'yb_people'}?${query}`, {
         headers: { apikey: this.key, Authorization: `Bearer ${this.key}` }, signal: ctl.signal, cache: 'no-store'
       });
       if (!r.ok) return null;
