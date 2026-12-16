@@ -128,7 +128,15 @@ Deno.serve(async (req) => {
         if (error) throw error;
         photos.push(base + path);
       }
-      const { data, error } = await db.from("yb_comments").insert({ kind, message, name, photos }).select().single();
+      // ตอบกลับความเห็น (parent_id) ต้องตอบความเห็นหลักที่มีอยู่จริง
+      let parent_id: number | null = null;
+      if (body.parent_id != null) {
+        const pid = Number(body.parent_id);
+        const { data: parent } = await db.from("yb_comments").select("id,parent_id").eq("id", pid).maybeSingle();
+        if (!parent || parent.parent_id) return json({ error: "ไม่พบความเห็นที่ตอบกลับ" }, 404);
+        parent_id = pid;
+      }
+      const { data, error } = await db.from("yb_comments").insert({ kind, message, name, photos, parent_id }).select().single();
       if (error) throw error;
       return json({ ok: true, comment: data });
     }
