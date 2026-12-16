@@ -821,3 +821,24 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 /* ข้อความใต้ภาพหมู่ หน้าพระเถระ */
 .profile__caption { margin: 14px 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(16px, 4.4vw, 19px); color: var(--green); line-height: 1.5; }
 .profile__caption span { display: block; }
+/* ---------- 04 รอยทางแห่งศรัทธา: ไทม์ไลน์ ---------- */
+.tl { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
+.tl::before { content: ''; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(var(--gold-soft, #d9bf7f), rgba(184, 145, 58, .35)); }
+.tl__item { position: relative; margin: 0 0 12px; }
+.tl__item::before { content: ''; position: absolute; left: -21px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fffdf8; border: 3px solid #c9a24a; box-sizing: border-box; }
+.tl__btn { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 10px; padding: 14px 18px; border-radius: 16px; background: #fffdf8; border: 1px solid rgba(184, 145, 58, .3); text-decoration: none; color: var(--ink); box-shadow: 0 2px 8px rgba(20, 50, 31, .05); transition: background .2s; }
+.tl__btn:active { background: rgba(217, 191, 127, .18); }
+.tl__day { grid-column: 1; font-size: 13px; color: var(--muted); }
+.tl__date { grid-column: 1; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--green); line-height: 1.4; }
+.tl__title { grid-column: 1; font-size: 14px; color: var(--ink); }
+.tl__go { grid-column: 2; grid-row: 1 / span 3; font-size: 28px; color: #c9a24a; line-height: 1; }
+.tl-back { display: inline-block; margin: 0 0 14px; color: var(--green); text-decoration: none; font-weight: 500; }
+.tl-detail { background: #fffdf8; border: 1px solid rgba(184, 145, 58, .3); border-radius: 20px; padding: 22px 20px; text-align: center; }
+.tl-detail__day { margin: 0; font-size: 14px; color: #b8913a; }
+.tl-detail__date { margin: 2px 0 14px; font-family: var(--serif); font-size: 26px; color: var(--green); }
+.tl-detail__title { margin: 0 0 12px; font-family: var(--serif); font-size: 18px; color: var(--green); }
+.tl-detail__text { text-align: left; line-height: 1.75; }
+.tl-detail__pics { display: grid; gap: 10px; margin-top: 16px; }
+.tl-detail__pics img { width: 100%; border-radius: 12px; display: block; }
+.tl-pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.tl-pager .pager__btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
