@@ -785,3 +785,4 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .fb-item { scroll-margin-top: 90px; transition: box-shadow .4s, border-color .4s; }
 .fb-item.is-focus { box-shadow: 0 0 0 3px rgba(224, 181, 71, .55); }
 .fb-item__kind .profile__new { position: static; display: inline-block; margin-left: 6px; padding: 0 9px; box-shadow: none; vertical-align: middle; }
+.results__home { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
