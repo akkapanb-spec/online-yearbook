@@ -68,7 +68,7 @@
 
   const showForm = (data) => {
     const spec = FORMS[section];
-    $('who-code').textContent = code.replace(/^([A-Z])(\d)/, '$1 $2');
+    $('who-code').textContent = /^T-/.test(code) ? (data.role || code) : code.replace(/^([A-Z])(\d)/, '$1 $2');
     $('who-section').textContent = YB.sections[section].title;
     $('fields').innerHTML = spec.map((x) => x.photo ? `
       <div class="field field--photo" data-photo="${x.photo}">
@@ -142,10 +142,12 @@
     const rows = all.filter((p) => p.section === s);
     $('people').innerHTML = rows.map((p) => {
       const d = p.data || {};
-      const name = d.rank || d.name || '';
+      const special = /^T-/.test(p.code); // พระอุปัชฌาย์ / พระกรรมวาจาจารย์ / พระอนุสาวนาจารย์
+      const who = d.rank || d.name || '';
+      const name = special ? (d.role || '') + (who ? ' · ' + who : '') : who;
       const done = (d.name || d.rank) && d.photo;
       return `<a class="entry-person${done ? ' is-done' : ''}" href="?c=${encodeURIComponent(p.code)}" data-c="${esc(p.code)}">
-        <span class="entry-person__code">${esc(show(p.code))}</span>
+        <span class="entry-person__code">${special ? '★' : esc(show(p.code))}</span>
         <span class="entry-person__name">${esc(name || 'ยังไม่ได้กรอก')}</span>
         ${done ? '<span class="entry-person__ok" aria-label="กรอกแล้ว">✓</span>' : ''}
       </a>`;

@@ -707,3 +707,4 @@ img.profile__pic { cursor: zoom-in; }
 .profile__dhamma-label { font-size: 13px; color: var(--gold); line-height: 1.4; }
 .profile__dhamma-name { font-size: 16px; color: var(--ink); }
 .profile__age { display: block; }
+.profile__code.is-role { font-family: var(--serif); font-size: 15px; letter-spacing: 0; padding: 4px 14px; white-space: nowrap; }

@@ -26,6 +26,8 @@
         if (!m.name && !isElderPage) m.name = blank.name || '';
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
         m.key = r.code.toLowerCase();
+        // พระอุปัชฌาย์ / พระกรรมวาจาจารย์ / พระอนุสาวนาจารย์ (รหัส T-…) แสดงตำแหน่งเป็นป้ายเหนือรูป
+        m.badge = /^T-/.test(r.code) ? (r.data && r.data.role) || '' : '';
         return m;
       });
     }
@@ -49,7 +51,7 @@
     <article class="profile is-elder" id="${esc(m.id)}">
       <div class="profile__top">
         <div class="profile__pics">
-          ${m.code ? `<p class="profile__code">${esc(m.code)}</p>` : ''}
+          ${m.badge ? `<p class="profile__code is-role">${esc(m.badge)}</p>` : m.code ? `<p class="profile__code">${esc(m.code)}</p>` : ''}
           ${pic(m.photo, 'ภาพถ่ายพระเถระคู่กับเครื่องยศสมณศักดิ์', 'is-main', '<span>ภาพถ่ายพระเถระ</span><span>คู่กับเครื่องยศ</span><span>สมณศักดิ์</span>')}
         </div>
         <div class="profile__info">
