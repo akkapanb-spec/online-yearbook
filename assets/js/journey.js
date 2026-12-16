@@ -33,7 +33,14 @@
       ]
     },
     { date: '4 ธ.ค. 2569' },
-    { date: '5 ธ.ค. 2569' },
+    {
+      date: '5 ธ.ค. 2569',
+      events: [
+        { time: '06.30 น.', title: 'สักการะ-เจริญพระพุทธมนต์', place: 'ยังปาวาลเจดีย์ เมืองเวสาลี รัฐพิหาร', map: 'Relic Stupa, Vaishali, Bihar' },
+        { time: '13.30 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ', place: 'วัดป่ามหาวัน', map: 'Kolhua, Vaishali, Bihar' },
+        { time: '18.30 น.', title: 'วัดไทยกุสินาราเฉลิมราชย์', place: '', map: 'Wat Thai Kusinara Chalermraj, Kushinagar' }
+      ]
+    },
     { date: '6 ธ.ค. 2569' },
     { date: '7 ธ.ค. 2569' },
     { date: '8 ธ.ค. 2569' },
