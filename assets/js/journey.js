@@ -101,6 +101,8 @@
       </li>`).join('')}
     </ol>`;
 
+  // ตัดบรรทัดเฉพาะที่เว้นวรรคหรือหลังขีด ไม่ให้คำภาษาไทยขาดกลางคำ
+  const keep = (t) => esc(t).split(' ').filter(Boolean).map((w) => `<span class="nw">${w.replace(/-/g, '-<wbr>')}</span>`).join(' ');
   const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
   const mapUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 
@@ -112,8 +114,8 @@
           <span class="mm__pin">${PIN}<b>${j + 1}</b></span>
           <span class="mm__body">
             ${e.time ? `<span class="mm__time">${esc(e.time)}</span>` : ''}
-            <span class="mm__title">${esc(e.title)}</span>
-            ${e.place ? `<span class="mm__place">${esc(e.place)}</span>` : ''}
+            <span class="mm__title">${keep(e.title)}</span>
+            ${e.place ? `<span class="mm__place">${keep(e.place)}</span>` : ''}
           </span>
           <span class="tl__go" aria-hidden="true">›</span>
         </a>
@@ -260,8 +262,8 @@
       <a class="tl-back" href="#day-${i + 1}">← กลับไปที่ ${esc(d.date)}</a>
       <article class="tl-detail">
         <p class="tl-detail__day">${esc(d.date)}${e.time ? ' · ' + esc(e.time) : ''}</p>
-        <h2 class="tl-detail__event">${esc(e.title)}</h2>
-        ${e.place ? `<p class="mm__place is-big">${PIN}${esc(e.place)}</p>` : ''}
+        <h2 class="tl-detail__event">${keep(e.title)}</h2>
+        ${e.place ? `<p class="mm__place is-big">${PIN}<span>${keep(e.place)}</span></p>` : ''}
         ${e.map ? `<a class="mm__map" href="${mapUrl(e.map)}" target="_blank" rel="noopener">${PIN} เปิดแผนที่</a>` : ''}
         ${e.text ? `<div class="tl-detail__text">${esc(e.text).replace(/\n/g, '<br>')}</div>` : ''}
         <section class="jp" id="jp"><p class="jp__empty">กำลังโหลดภาพ…</p></section>
