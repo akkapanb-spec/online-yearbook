@@ -7,6 +7,14 @@
  */
 window.PROFILES = [
   {
+    code: 'B', name: 'แม่ชี …', dhammaName: '',
+    photo: '', photoBefore: '',
+    formerName: '', nickname: '', birthday: '', hometown: '',
+    occupation: '', inspiration: '',
+    phone: '', line: '',
+    quote: ''
+  },
+  {
     code: 'N 1', name: 'แม่ชี …', dhammaName: '',
     photo: '', photoBefore: '',
     formerName: '', nickname: '', birthday: '', hometown: '',
