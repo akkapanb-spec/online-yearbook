@@ -68,7 +68,7 @@
 
   const showForm = (data) => {
     const spec = FORMS[section];
-    $('who-code').textContent = /^T-/.test(code) ? (data.role || code) : code.replace(/^([A-Z])(\d)/, '$1 $2');
+    $('who-code').textContent = /^T-/.test(code) ? (data.badge || data.role || code) : code.replace(/^([A-Z])(\d)/, '$1 $2');
     $('who-section').textContent = YB.sections[section].title;
     $('fields').innerHTML = spec.map((x) => x.photo ? `
       <div class="field field--photo" data-photo="${x.photo}">
@@ -144,7 +144,7 @@
       const d = p.data || {};
       const special = /^T-/.test(p.code); // พระอุปัชฌาย์ / พระกรรมวาจาจารย์ / พระอนุสาวนาจารย์
       const who = d.rank || d.name || '';
-      const name = special ? (d.role || '') + (who ? ' · ' + who : '') : who;
+      const name = special ? (d.badge || d.role || '') + (who ? ' · ' + who : '') : who;
       const done = (d.name || d.rank) && d.photo;
       return `<a class="entry-person${done ? ' is-done' : ''}" href="?c=${encodeURIComponent(p.code)}" data-c="${esc(p.code)}">
         <span class="entry-person__code">${special ? '★' : esc(show(p.code))}</span>
