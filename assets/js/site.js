@@ -5,7 +5,6 @@ const MENU = [
   { th: 'รายชื่อพระเถรานุเถระ ประจำหลักสูตร', href: 'sections/elders.html' },
   { th: 'รายชื่อพระนวกะโพธิ', href: 'sections/nawaka-bodhi.html' },
   { th: 'รายชื่อแม่ชีพรหมโพธิ', href: 'sections/phrom-bodhi.html' },
-  { th: 'บันทึกวันวาน', en: 'Our Memories', href: 'sections/memories.html' },
   { th: 'รอยทางแห่งศรัทธา', en: 'Journey of Faith', href: 'sections/journey-of-faith.html' },
   { th: 'การถวายปัจจัยมหากุศล', href: 'sections/offerings.html' },
   { th: 'สะพานบุญบำรุงสังฆาราม', href: 'sections/merit-bridge.html' },
