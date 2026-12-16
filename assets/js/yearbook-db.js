@@ -14,6 +14,7 @@ window.YB = {
   sectionOf(code) {
     const p = String(code || '').trim().toUpperCase().charAt(0);
     if (p === 'A') return 'nawaka'; // รหัส A อยู่ลำดับแรกของพระนวกะโพธิ
+    if (p === 'B') return 'phrom'; // รหัส B อยู่ลำดับแรกของแม่ชีพรหมโพธิ
     return Object.keys(this.sections).find((s) => this.sections[s].prefix === p) || '';
   },
   // วันที่แบบ 1987-03-05 → 5 มีนาคม 2530 (พ.ศ.) ข้อความอื่นคืนค่าเดิม
