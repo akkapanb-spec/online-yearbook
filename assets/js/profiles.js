@@ -69,6 +69,7 @@
       </div>
       <div class="profile__group">
         ${pic(m.photoGroup, 'ภาพหมู่พระเถระกับคณะสงฆ์', 'is-group', '<span>ภาพหมู่พระเถระ</span><span>กับคณะสงฆ์</span>')}
+        <p class="profile__caption"><span>“ผู้จุดประทีปแห่งปัญญา</span><span>ผู้เมตตานำพาสู่เส้นทางธรรม”</span></p>
       </div>
       ${editLink(m)}
     </article>`;

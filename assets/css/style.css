@@ -818,3 +818,6 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .fb-reply__foot .fb-reply__meta { margin: 0; }
 .fb-agree.is-small { padding: 4px 12px; font-size: 13px; gap: 6px; flex: none; }
 .fb-agree.is-small svg { width: 15px; height: 15px; }
+/* ข้อความใต้ภาพหมู่ หน้าพระเถระ */
+.profile__caption { margin: 14px 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(16px, 4.4vw, 19px); color: var(--green); line-height: 1.5; }
+.profile__caption span { display: block; }
