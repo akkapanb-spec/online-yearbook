@@ -814,3 +814,7 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .fb-item__foot { flex-wrap: wrap; }
 .fb-item__foot .fb-item__name { flex: 1 1 100%; }
 .fb-item__acts { margin-left: auto; flex-wrap: nowrap; }
+.fb-reply__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.fb-reply__foot .fb-reply__meta { margin: 0; }
+.fb-agree.is-small { padding: 4px 12px; font-size: 13px; gap: 6px; flex: none; }
+.fb-agree.is-small svg { width: 15px; height: 15px; }

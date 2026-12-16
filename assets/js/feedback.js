@@ -60,7 +60,12 @@
         ${rs.length || openForms.has(c.id) ? `<div class="fb-replies">
           ${rs.map((x) => `<div class="fb-reply" id="c-${Number(x.id)}">
             <p class="fb-reply__msg">${esc(x.message)}</p>
-            <p class="fb-reply__meta">${x.name ? esc(x.name) : 'ไม่ระบุชื่อ'} · ${dateTh(x.created_at)}${Date.now() - new Date(x.created_at) < YB.NEW_DAYS * 864e5 ? ' <span class="fb-reply__new">ใหม่</span>' : ''}</p>
+            <div class="fb-reply__foot">
+              <p class="fb-reply__meta">${x.name ? esc(x.name) : 'ไม่ระบุชื่อ'} · ${dateTh(x.created_at)}${Date.now() - new Date(x.created_at) < YB.NEW_DAYS * 864e5 ? ' <span class="fb-reply__new">ใหม่</span>' : ''}</p>
+              <button type="button" class="fb-agree is-small${agreed.has(x.id) ? ' is-on' : ''}" data-id="${x.id}" aria-pressed="${agreed.has(x.id)}" aria-label="เห็นด้วย ${x.agrees || 0} คน">
+                ${ICON_AGREE}<b>${x.agrees || 0}</b>
+              </button>
+            </div>
           </div>`).join('')}
           ${openForms.has(c.id) ? `<form class="fb-reply-form" data-parent="${c.id}">
             <input name="name" maxlength="80" placeholder="ชื่อ (ไม่ใส่ก็ได้)" value="${esc((drafts[c.id] || {}).name || '')}">
@@ -109,7 +114,9 @@
     const b = e.target.closest('.fb-agree');
     if (!b || b.disabled) return;
     const id = Number(b.dataset.id);
-    const c = all.find((x) => x.id === id);
+    const c = all.find((x) => x.id === id) || Object.values(replies).flat().find((x) => x.id === id);
+    if (!c) return;
+    c.agrees = c.agrees || 0;
     const undo = agreed.has(id);
     b.disabled = true;
     // แสดงผลทันที แล้วค่อยบันทึก
