@@ -13,7 +13,7 @@ const json = (body: unknown, status = 200) =>
 const FIELDS: Record<string, { text: string[]; photos: string[] }> = {
   elders: { text: ["rank", "name", "birthday", "temple", "position", "role"], photos: ["photo", "photoGroup"] },
   nawaka: {
-    text: ["name", "dhammaName", "formerName", "nickname", "birthday", "hometown", "occupation", "inspiration", "phone", "line", "quote"],
+    text: ["name", "dhammaName", "formerName", "nickname", "birthday", "hometown", "occupation", "workplace", "inspiration", "phone", "line", "quote"],
     photos: ["photo", "photoBefore"],
   },
 };

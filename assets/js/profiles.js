@@ -90,6 +90,7 @@
             ${bday('วันเกิด', m)}
             ${row('ภูมิลำเนา', m.hometown)}
             ${row(list.dataset.occupationLabel || 'อาชีพก่อนอุปสมบท', m.occupation)}
+            ${row('สถานที่ทำงาน', m.workplace)}
             ${row('แรงบันดาลใจในการบวช', m.inspiration)}
             <div class="profile__row">
               <dt>ช่องทางติดต่อ <small>(ตามความสมัครใจ)</small></dt>
@@ -210,8 +211,9 @@
   const people = window.PROFILES.map((m, i) => ({
     i, m,
     num: m.code.replace(/\D/g, ''),
-    text: norm([m.code, m.name, m.dhammaName, m.formerName, m.nickname, m.rank, m.temple, m.hometown].join(' ')),
-    home: norm(m.hometown)
+    text: norm([m.code, m.name, m.dhammaName, m.formerName, m.nickname, m.rank, m.temple, m.hometown, m.occupation, m.workplace].join(' ')),
+    home: norm(m.hometown),
+    work: norm([m.occupation, m.workplace].join(' '))
   }));
   const find = (q) => {
     const n = norm(q).replace(/^(จังหวัด|จ\.)/, '');
@@ -229,7 +231,14 @@
     results.hidden = true;
     input.blur();
   };
-  const byHome = (p) => { const n = norm(input.value).replace(/^(จังหวัด|จ\.)/, ''); return n && p.home.includes(n); };
+  // บอกว่าเจอจากภูมิลำเนาหรือที่ทำงาน
+  const placeOf = (p) => {
+    const n = norm(input.value).replace(/^(จังหวัด|จ\.)/, '');
+    if (!n) return '';
+    if (p.home.includes(n)) return 'ภูมิลำเนา: ' + p.m.hometown;
+    if (p.work.includes(n)) return 'ที่ทำงาน: ' + [p.m.workplace, p.m.occupation].filter((x) => norm(x).includes(n)).join(' ');
+    return '';
+  };
   const render = () => {
     const q = input.value.trim();
     if (!q) { results.hidden = true; results.innerHTML = ''; return; }
@@ -239,7 +248,7 @@
       ? `<p class="results__head">พบ ${found.length} รายการ</p>` + found.map((p) => `
         <button type="button" class="results__item" data-i="${p.i}">
           ${p.m.code ? `<span class="results__code">${esc(p.m.code)}</span>` : ''}
-          <span class="results__name">${esc(p.m.rank || p.m.name)}${p.m.nickname ? ' (' + esc(p.m.nickname) + ')' : ''}${p.m.hometown && byHome(p) ? `<span class="results__home">${esc(p.m.hometown)}</span>` : ''}</span>
+          <span class="results__name">${esc(p.m.rank || p.m.name)}${p.m.nickname ? ' (' + esc(p.m.nickname) + ')' : ''}${placeOf(p) ? `<span class="results__home">${esc(placeOf(p))}</span>` : ''}</span>
         </button>`).join('')
       : '<p class="results__head">ไม่พบรายชื่อที่ค้นหา</p>';
   };
