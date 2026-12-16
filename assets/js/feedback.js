@@ -36,9 +36,10 @@
     $('fb-list').innerHTML = rows.length ? rows.map((c) => {
       const k = KINDS[c.kind] || KINDS.comment;
       const on = agreed.has(c.id);
-      return `<article class="fb-item is-${esc(c.kind)}">
+      const fresh = Date.now() - new Date(c.created_at) < YB.NEW_DAYS * 864e5;
+      return `<article class="fb-item is-${esc(c.kind)}" id="c-${Number(c.id)}">
         <header class="fb-item__head">
-          <span class="fb-item__kind">${k.icon} ${k.label}</span>
+          <span class="fb-item__kind">${k.icon} ${k.label}${fresh ? ' <span class="profile__new">ใหม่</span>' : ''}</span>
           <span class="fb-item__date">${dateTh(c.created_at)}</span>
         </header>
         <p class="fb-item__msg">${esc(c.message)}</p>
@@ -59,7 +60,17 @@
     if (!r) { $('fb-list').innerHTML = '<p class="profiles__loading">เชื่อมต่อไม่ได้ กรุณาลองใหม่อีกครั้ง</p>'; return; }
     all = r;
     render();
+    goHash();
   };
+  // เปิดจากกล่องอัปเดตล่าสุด (#c-ID): เลื่อนไปที่ข้อความนั้นแล้วไฮไลต์
+  const goHash = () => {
+    const el = /^#c-\d+$/.test(location.hash) && document.querySelector(location.hash);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('is-focus');
+    setTimeout(() => el.classList.remove('is-focus'), 2600);
+  };
+  window.addEventListener('hashchange', () => { if (filter) { filter = ''; render(); } goHash(); });
 
   $('fb-stats').addEventListener('click', (e) => {
     const b = e.target.closest('[data-k]');

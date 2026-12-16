@@ -1,7 +1,8 @@
 /*
  * แจ้งเตือนข้อมูลใหม่บนหน้าเว็บ
- * - จุดสีทองบนปุ่มเมนู เมื่อมีประวัติที่กรอก/แก้ไขภายใน NEW_DAYS วัน
- * - กล่อง "อัปเดตล่าสุด" ในเมนู แตะแล้วไปที่การ์ดนั้น
+ * - จุดสีทองบนปุ่มเมนู เมื่อมีประวัติที่กรอก/แก้ไข หรือความคิดเห็นใหม่ภายใน NEW_DAYS วัน
+ * - กล่อง "อัปเดตล่าสุด" ในเมนู แตะแล้วไปที่การ์ด/ข้อความนั้น
+ * - ป้าย "ใหม่ N" ที่เมนู 08 เมื่อมีความคิดเห็นใหม่
  * (ป้าย "ใหม่" บนการ์ดอยู่ใน assets/js/profiles.js)
  */
 (async function () {
@@ -9,10 +10,16 @@
   if (!YB) return;
   const root = document.documentElement.dataset.root || '';
   const since = new Date(Date.now() - YB.NEW_DAYS * 864e5).toISOString();
-  const rows = await YB.load(`select=code,section,data,updated_at&updated_at=gte.${encodeURIComponent(since)}&order=updated_at.desc&limit=30`);
-  if (!rows) return;
-  const items = rows.filter((r) => r.data && (r.data.name || r.data.rank)).slice(0, 8);
+  const [rows, notes] = await Promise.all([
+    YB.load(`select=code,section,data,updated_at&updated_at=gte.${encodeURIComponent(since)}&order=updated_at.desc&limit=30`),
+    YB.load(`select=id,kind,name,message,created_at&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=30`, 6000, 'yb_comments')
+  ]);
+  const people = (rows || []).filter((r) => r.data && (r.data.name || r.data.rank)).map((r) => ({ t: r.updated_at, r }));
+  const comments = (notes || []).map((c) => ({ t: c.created_at, c }));
+  const items = people.concat(comments).sort((a, b) => new Date(b.t) - new Date(a.t)).slice(0, 8);
   if (!items.length) return;
+  const KINDS = { comment: '💬 ความคิดเห็น', suggest: '💡 ข้อเสนอแนะ', praise: '🙏 คำชื่นชม' };
+  const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) + '…' : s; };
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ago = (t) => {
@@ -28,7 +35,7 @@
   // จุดบนปุ่มเมนู
   document.querySelectorAll('[data-menu-open]').forEach((b) => {
     b.classList.add('has-new');
-    b.setAttribute('aria-label', `เปิดเมนู (มีประวัติใหม่ ${items.length} รายการ)`);
+    b.setAttribute('aria-label', `เปิดเมนู (มีข้อมูลใหม่ ${items.length} รายการ)`);
   });
 
   // กล่องอัปเดตล่าสุดในเมนู
@@ -39,7 +46,14 @@
   box.className = 'updates';
   box.innerHTML = `
     <p class="updates__title"><span class="updates__dot" aria-hidden="true"></span>อัปเดตล่าสุด</p>
-    <ul class="updates__list">${items.map((r) => {
+    <ul class="updates__list">${items.map(({ r, c }) => {
+      if (c) {
+        return `<li><a href="${root}sections/feedback.html#c-${Number(c.id)}">
+          <span class="updates__code is-note">${esc((KINDS[c.kind] || KINDS.comment).split(' ')[0])} 08</span>
+          <span class="updates__name">“${esc(cut(c.message, 60))}”</span>
+          <span class="updates__meta">${esc((KINDS[c.kind] || KINDS.comment).split(' ')[1])} · ${esc(c.name || 'ไม่ระบุชื่อ')} · ${ago(c.created_at)}</span>
+        </a></li>`;
+      }
       const sec = YB.sections[r.section] || {};
       const tag = label(r);
       return `<li><a href="${root}${sec.page}#${esc(r.code.toLowerCase())}">
@@ -49,6 +63,11 @@
       </a></li>`;
     }).join('')}</ul>`;
   inner.insertBefore(box, foot);
+  // ป้าย "ใหม่" ที่เมนู 08
+  if (comments.length) {
+    const link = inner.querySelector('a[href$="sections/feedback.html"]');
+    if (link) link.insertAdjacentHTML('beforeend', `<span class="menu__new">ใหม่ ${comments.length}</span>`);
+  }
   // แตะรายการในหน้าเดียวกัน: ปิดเมนูแล้วไปที่การ์ด
   box.addEventListener('click', (e) => {
     if (e.target.closest('a')) {
