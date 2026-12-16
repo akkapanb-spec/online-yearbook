@@ -882,3 +882,4 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .jp__item.is-removed img { opacity: .3; filter: grayscale(1); }
 .jp__tag { position: absolute; left: 6px; bottom: 6px; background: #e0b547; color: var(--green-deep); font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
 .jp__item.is-removed .jp__tag { background: #c0392b; color: #fff; }
+.nw { white-space: nowrap; }
