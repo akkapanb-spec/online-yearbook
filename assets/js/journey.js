@@ -32,7 +32,18 @@
         { time: '16.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์', place: 'ณ เขาดงคสิริ สถานที่บำเพ็ญทุกรกิริยา', map: 'Dungeshwari Cave Temples, Gaya' }
       ]
     },
-    { date: '4 ธ.ค. 2569' },
+    {
+      date: '4 ธ.ค. 2569',
+      events: [
+        { time: '05.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์', place: 'ณ พระมูลคันธกุฎี บนเขาคิชฌกูฏ นาลันทา รัฐพิหาร', map: 'Vulture Peak, Rajgir, Bihar' },
+        { time: '11.00 น.', title: 'ฉันภัตตาหารเพล', place: 'ณ วัดเวฬุวันมหาวิหาร เมืองราชคฤห์ รัฐพิหาร', map: 'Venuvan, Rajgir, Bihar' },
+        { time: '12.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ', place: 'ณ ลานพระปาฏิโมกข์ ในวัดเวฬุวันมหาวิหาร', map: 'Venuvan, Rajgir, Bihar' },
+        { time: '14.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์', place: 'ณ มหาวิทยาลัยนาลันทา แคว้นมคธ กรุงราชคฤห์ รัฐพิหาร', map: 'Ruins of Nalanda Mahavihara, Nalanda, Bihar' },
+        { time: '17.30 น.', title: 'สักการะหลวงพ่อพุทธองค์ดำ', place: 'นอกเขตมหาวิทยาลัยนาลันทา รัฐพิหาร', map: 'Telia Bhandar Black Buddha, Nalanda, Bihar' },
+        { time: '19.30 น.', title: 'เดินทางถึง', place: 'ณ วัดไทยนาลันทา', map: 'Wat Thai Nalanda, Bihar' },
+        { time: '20.00 น.', title: 'ทอดผ้าป่า', place: 'ณ อุโบสถ วัดไทยนาลันทา', map: 'Wat Thai Nalanda, Bihar' }
+      ]
+    },
     {
       date: '5 ธ.ค. 2569',
       events: [
