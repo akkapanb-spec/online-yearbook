@@ -735,3 +735,46 @@ img.profile__pic { cursor: zoom-in; }
   box-shadow: 0 2px 6px rgba(20, 50, 31, .18);
 }
 @media (prefers-reduced-motion: reduce) { [data-menu-open].has-new::after { animation: none; } }
+
+/* ---------- 08 ความคิดเห็น / ข้อเสนอแนะ / คำชื่นชม ---------- */
+.fb-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-kind input { position: absolute; opacity: 0; pointer-events: none; }
+.fb-kind span {
+  display: inline-block; cursor: pointer; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgba(31, 74, 55, .35); color: var(--green); font-size: .95rem;
+}
+.fb-kind input:checked + span { background: var(--green); color: var(--white); border-color: var(--green); }
+.fb-kind input:focus-visible + span { outline: 2px solid var(--gold); }
+.fb-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 14px; }
+.fb-stats button {
+  font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(184, 145, 58, .45); background: rgba(255, 253, 248, .9); color: var(--ink);
+}
+.fb-stats button b { color: var(--gold); margin-left: 2px; }
+.fb-stats button[aria-selected="true"] { background: var(--gold); color: var(--white); border-color: var(--gold); }
+.fb-stats button[aria-selected="true"] b { color: var(--white); }
+.fb-list { display: grid; gap: 14px; }
+.fb-item {
+  background: rgba(255, 253, 248, .95); border: 1px solid rgba(184, 145, 58, .3);
+  border-radius: 18px; padding: 16px 18px;
+}
+.fb-item.is-praise { border-left: 4px solid var(--gold); }
+.fb-item.is-suggest { border-left: 4px solid #6c9a7f; }
+.fb-item.is-comment { border-left: 4px solid var(--green); }
+.fb-item__head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .85rem; }
+.fb-item__kind { color: var(--green); font-weight: 600; }
+.fb-item__date { color: var(--muted); }
+.fb-item__msg { margin: 8px 0 10px; white-space: pre-line; font-size: 1.02rem; }
+.fb-item__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fb-item__name { color: var(--muted); font-size: .9rem; }
+.fb-agree {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font: inherit; font-size: .9rem; cursor: pointer;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(31, 74, 55, .3); background: transparent; color: var(--green);
+}
+.fb-agree svg { width: 18px; height: 18px; }
+.fb-agree b { min-width: 1ch; }
+.fb-agree.is-on { background: var(--green); color: var(--white); border-color: var(--green); }
+/* รูปที่ 2 (ภาพก่อนบวช) และภาพหมู่: กรอบปรับตามสัดส่วนรูปจริง แสดงเต็มภาพไม่ตัด */
+img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; height: auto; object-fit: contain; }

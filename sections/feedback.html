@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ความคิดเห็น / ข้อเสนอแนะ / คำชื่นชม · หนังสือรุ่น พระนวกะโพธิและแม่ชีพรหมโพธิ รุ่นที่ 8</title>
+  <meta name="theme-color" content="#1f4a37">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261216f">
+</head>
+<body class="inner">
+  <header class="page-head">
+    <div class="page-head__bar">
+      <a class="page-head__back" href="../index.html">← หน้าปก</a>
+      <button class="icon-btn" type="button" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="เปิดเมนู">
+        <span class="icon-menu" aria-hidden="true"></span>
+      </button>
+    </div>
+    <h1><span class="page-head__num">08</span><span>ความคิดเห็น / ข้อเสนอแนะ / คำชื่นชม</span></h1>
+  </header>
+
+  <main class="page-body">
+    <!-- ฟอร์มเขียนข้อความ (assets/js/feedback.js) -->
+    <form class="entry-card fb-form" id="fb-form">
+      <div class="fb-kinds" role="radiogroup" aria-label="ประเภทข้อความ">
+        <label class="fb-kind"><input type="radio" name="kind" value="comment" checked><span>💬 ความคิดเห็น</span></label>
+        <label class="fb-kind"><input type="radio" name="kind" value="suggest"><span>💡 ข้อเสนอแนะ</span></label>
+        <label class="fb-kind"><input type="radio" name="kind" value="praise"><span>🙏 คำชื่นชม</span></label>
+      </div>
+      <label class="field"><span>ชื่อ (ไม่ใส่ก็ได้)</span><input name="name" maxlength="80" autocomplete="name" placeholder="เช่น พระสมชาย (M 5)"></label>
+      <label class="field"><span>ข้อความ</span><textarea name="message" rows="4" maxlength="1500" required placeholder="พิมพ์ข้อความของท่านที่นี่"></textarea></label>
+      <button class="btn-main" type="submit" id="fb-send">ส่งข้อความ</button>
+      <p class="entry-msg" id="fb-msg" role="status"></p>
+    </form>
+
+    <div class="fb-stats" id="fb-stats" role="tablist" aria-label="กรองตามประเภท"></div>
+    <div class="fb-list" id="fb-list"><p class="profiles__loading">กำลังโหลดข้อความ…</p></div>
+  </main>
+
+  <script src="../assets/js/site.js?v=20261216f"></script>
+  <script src="../assets/js/yearbook-db.js?v=20261216f"></script>
+  <script src="../assets/js/updates.js?v=20261216f"></script>
+  <script src="../assets/js/feedback.js?v=20261216f"></script>
+</body>
+</html>
