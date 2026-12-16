@@ -15,7 +15,15 @@
         { time: '13.00 น.', title: 'อุปสมบท สามเณรชุดที่ 8-14', place: 'ณ อุโบสถ วัดไทยพุทธคยา', map: 'Wat Thai Buddhagaya, Bodh Gaya' }
       ]
     },
-    { date: '2 ธ.ค. 2569' },
+    {
+      date: '2 ธ.ค. 2569',
+      events: [
+        { time: '08.00 น.', title: 'ออกรับบิณฑบาต', place: 'เส้นทางวัดไทยพุทธคยา-ข้ามแม่น้ำเนรัญชราวาส-สถูปกุฏินางสุชาดา', map: 'Sujata Stupa, Bakraur, Bodh Gaya' },
+        { time: '11.00 น.', title: 'ฉันภัตตาหารเพล', place: 'ณ สถูปกุฏินางสุชาดา', map: 'Sujata Stupa, Bakraur, Bodh Gaya' },
+        { time: '14.30 น.', title: 'แจกทานเด็ก', place: 'วัดไทยพุทธคยา', map: 'Wat Thai Buddhagaya, Bodh Gaya' },
+        { time: '16.00 น.', title: 'ถวายผ้าห่มสักการะ แด่พระพุทธเมตตา', place: 'ณ เจดีย์พุทธคยา', map: 'Mahabodhi Temple, Bodh Gaya' }
+      ]
+    },
     { date: '3 ธ.ค. 2569' },
     { date: '4 ธ.ค. 2569' },
     { date: '5 ธ.ค. 2569' },
