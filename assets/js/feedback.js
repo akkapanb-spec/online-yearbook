@@ -42,7 +42,8 @@
           <span class="fb-item__kind">${k.icon} ${k.label}${fresh ? ' <span class="profile__new">ใหม่</span>' : ''}</span>
           <span class="fb-item__date">${dateTh(c.created_at)}</span>
         </header>
-        <p class="fb-item__msg">${esc(c.message)}</p>
+        ${c.message ? `<p class="fb-item__msg">${esc(c.message)}</p>` : ''}
+        ${(c.photos || []).length ? `<div class="fb-item__pics">${c.photos.map((u, j) => `<img src="${esc(u)}" alt="รูปที่ ${j + 1}" loading="lazy">`).join('')}</div>` : ''}
         <footer class="fb-item__foot">
           <span class="fb-item__name">${c.name ? '— ' + esc(c.name) : '— ไม่ระบุชื่อ'}</span>
           <button type="button" class="fb-agree${on ? ' is-on' : ''}" data-id="${c.id}" aria-pressed="${on}" aria-label="เห็นด้วย ${c.agrees} คน">
@@ -102,19 +103,70 @@
     }
   });
 
+  // แนบรูป: ย่อให้ไม่เกิน 1280 px ก่อนส่ง เก็บได้สูงสุด 3 รูป
+  const MAX_PICS = 3;
+  let pics = [];
+  const shrink = (file) => new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้')); };
+    img.src = url;
+  });
+  const renderPics = () => {
+    $('fb-thumbs').innerHTML = pics.map((u, i) => `<span class="fb-thumb"><img src="${u}" alt="รูปที่ ${i + 1}"><button type="button" data-del="${i}" aria-label="ลบรูปที่ ${i + 1}">×</button></span>`).join('');
+    $('fb-add').hidden = pics.length >= MAX_PICS;
+  };
+  $('fb-file').addEventListener('change', async (e) => {
+    const files = [...e.target.files];
+    e.target.value = '';
+    const room = MAX_PICS - pics.length;
+    if (files.length > room) $('fb-msg').textContent = `แนบได้ไม่เกิน ${MAX_PICS} รูป จะใช้ ${room} รูปแรก`;
+    for (const f of files.slice(0, room)) {
+      try { pics.push(await shrink(f)); } catch (err) { $('fb-msg').textContent = err.message; }
+    }
+    renderPics();
+  });
+  $('fb-thumbs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]');
+    if (b) { pics.splice(Number(b.dataset.del), 1); renderPics(); }
+  });
+  // แตะรูปในข้อความ = ดูภาพใหญ่
+  $('fb-list').addEventListener('click', (e) => {
+    const img = e.target.closest('.fb-item__pics img');
+    if (!img) return;
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.innerHTML = `<img src="${img.src}" alt="${esc(img.alt)}"><button type="button" class="lightbox__close" aria-label="ปิด">×</button>`;
+    box.addEventListener('click', () => { box.remove(); document.body.classList.remove('no-scroll'); });
+    document.body.appendChild(box);
+    document.body.classList.add('no-scroll');
+  });
+
   const form = $('fb-form');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('fb-msg');
     const btn = $('fb-send');
     const message = form.message.value.trim();
-    if (message.length < 2) { msg.textContent = 'กรุณาพิมพ์ข้อความ'; return; }
+    if (message.length < 2 && !pics.length) { msg.textContent = 'กรุณาพิมพ์ข้อความ หรือแนบรูป'; return; }
     btn.disabled = true;
     msg.textContent = 'กำลังส่ง…';
     try {
-      const r = await YB.call({ action: 'comment', kind: form.kind.value, name: form.name.value, message });
+      const r = await YB.call({ action: 'comment', kind: form.kind.value, name: form.name.value, message, photos: pics });
       all.unshift(r.comment);
       form.message.value = '';
+      pics = [];
+      renderPics();
       msg.textContent = 'ส่งข้อความเรียบร้อยแล้ว ขออนุโมทนาครับ 🙏';
       filter = '';
       render();

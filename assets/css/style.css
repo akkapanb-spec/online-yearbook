@@ -786,3 +786,14 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .fb-item.is-focus { box-shadow: 0 0 0 3px rgba(224, 181, 71, .55); }
 .fb-item__kind .profile__new { position: static; display: inline-block; margin-left: 6px; padding: 0 9px; box-shadow: none; vertical-align: middle; }
 .results__home { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+/* 08 แนบรูป */
+.fb-photos__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.fb-photos__row:empty { display: none; }
+.fb-thumb { position: relative; width: 88px; height: 88px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(184, 145, 58, .35); }
+.fb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fb-thumb button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(20, 50, 31, .75); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.fb-photos__add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; align-self: flex-start; margin-top: 4px; padding: 10px 18px; border-radius: 999px; border: 1px dashed var(--gold, #b8913a); color: var(--green); background: #fff; font-weight: 500; cursor: pointer; }
+.fb-photos__add[hidden] { display: none; }
+.fb-photos { display: flex; flex-direction: column; gap: 8px; }
+.fb-item__pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 10px; }
+.fb-item__pics img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; cursor: zoom-in; display: block; }
