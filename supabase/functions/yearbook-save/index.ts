@@ -148,6 +148,32 @@ Deno.serve(async (req) => {
       return json({ ok: true, agrees: data });
     }
 
+    // หัวข้อ 04 รอยทางแห่งศรัทธา: รูปของแต่ละกิจกรรม (ไม่เกิน 5 รูป)
+    if (action === "journey") {
+      const k = typeof body.key === "string" ? body.key : "";
+      if (!/^d\d{1,2}-[0-9a-z]{1,12}$/.test(k)) return json({ error: "bad key" }, 400);
+      const base = `${Deno.env.get("SUPABASE_URL")}/storage/v1/object/public/yearbook/`;
+      const { data: row } = await db.from("yb_journey").select("photos").eq("key", k).maybeSingle();
+      let photos: string[] = Array.isArray(row?.photos) ? row!.photos : [];
+      const remove: string[] = Array.isArray(body.remove) ? body.remove.filter((u: unknown) => typeof u === "string") : [];
+      for (const u of remove) {
+        if (!photos.includes(u)) continue;
+        photos = photos.filter((x) => x !== u);
+        if (u.startsWith(base)) await db.storage.from("yearbook").remove([u.slice(base.length)]);
+      }
+      const add: string[] = Array.isArray(body.add) ? body.add.filter((p: unknown) => typeof p === "string" && p) : [];
+      for (const p of add.slice(0, Math.max(0, 5 - photos.length))) {
+        const { type, ext, bin } = decodePhoto(p);
+        const path = `journey/${k}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+        const { error } = await db.storage.from("yearbook").upload(path, bin, { contentType: type, upsert: false });
+        if (error) throw error;
+        photos.push(base + path);
+      }
+      const { error } = await db.from("yb_journey").upsert({ key: k, photos, updated_at: new Date().toISOString() });
+      if (error) throw error;
+      return json({ ok: true, photos });
+    }
+
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error)?.message || e) }, 500);

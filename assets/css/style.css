@@ -863,3 +863,16 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .mm__btn .tl__go { grid-column: 3; grid-row: auto; }
 .mm__place.is-big { display: flex; justify-content: center; }
 .mm__map { display: flex; width: max-content; margin: 0 auto 14px; }
+/* 04 ภาพของแต่ละกิจกรรม (ไม่เกิน 5 รูป) */
+.jp { margin-top: 6px; text-align: left; }
+.jp__head { margin: 0 0 10px; font-family: var(--serif); font-weight: 600; color: var(--green); display: flex; justify-content: space-between; align-items: baseline; }
+.jp__head span { font-family: inherit; font-size: 13px; font-weight: 400; color: var(--muted); }
+.jp__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.jp__grid .jp__item:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.jp__item { position: relative; border-radius: 12px; overflow: hidden; background: rgba(217, 191, 127, .15); }
+.jp__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+.jp__grid .jp__item:first-child:nth-last-child(odd) img { aspect-ratio: 16 / 10; }
+.jp__del { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(20, 50, 31, .75); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.jp__empty { margin: 0; padding: 18px; text-align: center; color: var(--muted); border: 1px dashed rgba(184, 145, 58, .5); border-radius: 12px; }
+.jp__add { margin-top: 12px; }
+.jp .entry-msg:empty { display: none; }
