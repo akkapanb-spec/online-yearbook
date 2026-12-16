@@ -29,6 +29,7 @@
       { f: 'birthday', label: 'วันเกิด', type: 'date' },
       { f: 'hometown', label: 'ภูมิลำเนา' },
       { f: 'occupation', label: 'อาชีพก่อนอุปสมบท' },
+      { f: 'workplace', label: 'สถานที่ทำงาน', hint: 'เช่น โรงพยาบาลเชียงใหม่ จ.เชียงใหม่' },
       { f: 'inspiration', label: 'แรงบันดาลใจในการบวช', long: true },
       { f: 'phone', label: 'โทร. (ตามความสมัครใจ)', type: 'tel' },
       { f: 'line', label: 'ไอดีไลน์ (ตามความสมัครใจ)' },
