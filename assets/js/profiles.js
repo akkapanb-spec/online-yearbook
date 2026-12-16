@@ -27,7 +27,7 @@
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
         m.key = r.code.toLowerCase();
         // พระอุปัชฌาย์ / พระกรรมวาจาจารย์ / พระอนุสาวนาจารย์ (รหัส T-…) แสดงตำแหน่งเป็นป้ายเหนือรูป
-        m.badge = /^T-/.test(r.code) ? (r.data && (r.data.badge || r.data.role)) || '' : '';
+        m.badge = (r.data && r.data.badge) || (/^T-/.test(r.code) && r.data && r.data.role) || '';
         return m;
       });
     }
