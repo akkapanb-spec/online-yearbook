@@ -206,8 +206,7 @@
         ${d.title ? `<p class="tl-detail__title">${esc(d.title)}</p>` : ''}
         ${d.text ? `<div class="tl-detail__text">${esc(d.text).replace(/\n/g, '<br>')}</div>` : ''}
         ${(d.events || []).length ? events(d, i) : ''}
-        ${!d.text && !(d.events || []).length ? `
-          <div class="placeholder"><strong>กำลังจัดทำเนื้อหา</strong>รายละเอียดของวันนี้จะเพิ่มเข้ามาเร็ว ๆ นี้</div>` : ''}
+        ${!(d.events || []).length ? '<section class="jp" id="jp"><p class="jp__empty">กำลังโหลดภาพ…</p></section>' : ''}
         ${(d.photos || []).length ? `<div class="tl-detail__pics">${d.photos.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : ''}
       </article>
       <nav class="tl-pager">${prev}${next}</nav>`;
@@ -230,7 +229,19 @@
     } else if (i >= 0 && i < DAYS.length) {
       root.innerHTML = detail(i);
       window.scrollTo(0, 0);
+      // วันที่ยังไม่มีกิจกรรมย่อย: อัปโหลดภาพของทั้งวันได้ 5 ภาพ
+      curKey = '';
+      if (!(DAYS[i].events || []).length) {
+        const k = curKey = `d${i + 1}-day`;
+        photos = [];
+        loadPhotos(k).then((p) => {
+          if (curKey !== k) return;
+          photos = p || [];
+          renderPhotos(p !== null);
+        });
+      }
     } else {
+      curKey = '';
       root.innerHTML = list();
     }
   };
