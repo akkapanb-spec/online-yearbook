@@ -11,7 +11,7 @@
   const section = list.dataset.section;
   if (section && window.YB) {
     list.innerHTML = '<p class="profiles__loading">กำลังโหลดข้อมูล…</p>';
-    const rows = await window.YB.load(`select=code,sort,data&section=eq.${section}&order=sort`);
+    const rows = await window.YB.load(`select=code,sort,data,updated_at&section=eq.${section}&order=sort`);
     if (rows && rows.length) {
       const blank = window.PROFILES[0] || {};
       const isElderPage = window.PROFILE_KIND === 'elder';
@@ -26,6 +26,7 @@
         if (!m.name && !isElderPage) m.name = blank.name || '';
         m.code = isElderPage ? '' : r.code.replace(/^([A-Z])(\d)/, '$1 $2');
         m.key = r.code.toLowerCase();
+        m.isNew = !!(r.updated_at && (r.data.name || r.data.rank) && Date.now() - new Date(r.updated_at) < window.YB.NEW_DAYS * 864e5);
         // พระอุปัชฌาย์ / พระกรรมวาจาจารย์ / พระอนุสาวนาจารย์ (รหัส T-…) แสดงตำแหน่งเป็นป้ายเหนือรูป
         m.badge = (r.data && r.data.badge) || (/^T-/.test(r.code) && r.data && r.data.role) || '';
         return m;
@@ -48,7 +49,7 @@
 
   // แบบฟอร์มพระเถรานุเถระ
   const elderCard = (m) => `
-    <article class="profile is-elder" id="${esc(m.id)}">
+    <article class="profile is-elder" id="${esc(m.id)}">${m.isNew ? '<span class="profile__new">ใหม่</span>' : ''}
       <div class="profile__top">
         <div class="profile__pics">
           ${m.badge ? `<p class="profile__code is-role">${esc(m.badge)}</p>` : m.code ? `<p class="profile__code">${esc(m.code)}</p>` : ''}
@@ -73,7 +74,7 @@
     </article>`;
 
   list.innerHTML = window.PROFILES.map((m) => isElder ? elderCard(m) : `
-    <article class="profile" id="${esc(m.id)}">
+    <article class="profile" id="${esc(m.id)}">${m.isNew ? '<span class="profile__new">ใหม่</span>' : ''}
       <div class="profile__top">
         <div class="profile__pics">
           <p class="profile__code">${esc(m.code)}</p>
