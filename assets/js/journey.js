@@ -91,6 +91,91 @@
       </li>`).join('')}
     </ol>`;
 
+  // รหัสของกิจกรรมสำหรับเก็บรูป เช่น d2-0800 (วันที่ 2 เวลา 08.00 น.)
+  const keyOf = (i, j) => `d${i + 1}-${(DAYS[i].events[j].time || '').replace(/\D/g, '') || 'e' + (j + 1)}`;
+  const MAX = 5;
+  let photos = [];
+  let curKey = '';
+
+  const loadPhotos = async (k) => {
+    const YB = window.YB;
+    if (!YB) return null;
+    try {
+      const r = await fetch(`${YB.url}/rest/v1/yb_journey?select=photos&key=eq.${encodeURIComponent(k)}`, {
+        headers: { apikey: YB.key, Authorization: `Bearer ${YB.key}` }, cache: 'no-store'
+      });
+      if (!r.ok) return null;
+      const rows = await r.json();
+      return (rows[0] && rows[0].photos) || [];
+    } catch (e) { return null; }
+  };
+  const renderPhotos = (online) => {
+    const box = document.getElementById('jp');
+    if (!box) return;
+    box.innerHTML = `
+      <p class="jp__head">ภาพบรรยากาศ <span>${photos.length} / ${MAX}</span></p>
+      ${photos.length ? `<div class="jp__grid">${photos.map((u, n) => `<span class="jp__item">
+        <img src="${esc(u)}" alt="ภาพที่ ${n + 1}" loading="lazy">
+        ${online ? `<button type="button" class="jp__del" data-del="${n}" aria-label="ลบภาพที่ ${n + 1}">×</button>` : ''}
+      </span>`).join('')}</div>` : '<p class="jp__empty">ยังไม่มีภาพ</p>'}
+      ${online && photos.length < MAX ? `<label class="fb-photos__add jp__add">📷 เพิ่มรูปภาพ (เหลือ ${MAX - photos.length} รูป)<input type="file" accept="image/*" multiple hidden id="jp-file"></label>` : ''}
+      <p class="entry-msg" id="jp-msg" role="status"></p>`;
+  };
+  const shrink = (file) => new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้')); };
+    img.src = url;
+  });
+  const save = async (body, note) => {
+    const msg = document.getElementById('jp-msg');
+    if (msg) msg.textContent = note;
+    try {
+      const r = await window.YB.call({ action: 'journey', key: curKey, ...body });
+      photos = r.photos || [];
+      renderPhotos(true);
+    } catch (err) {
+      renderPhotos(true);
+      const m = document.getElementById('jp-msg');
+      if (m) m.textContent = 'บันทึกไม่สำเร็จ: ' + err.message;
+    }
+  };
+  root.addEventListener('change', async (e) => {
+    if (e.target.id !== 'jp-file') return;
+    const files = [...e.target.files].slice(0, MAX - photos.length);
+    if (!files.length) return;
+    const msg = document.getElementById('jp-msg');
+    msg.textContent = 'กำลังเตรียมรูป…';
+    const add = [];
+    for (const f of files) { try { add.push(await shrink(f)); } catch (err) { /* ข้ามรูปที่เปิดไม่ได้ */ } }
+    if (add.length) save({ add }, `กำลังอัปโหลด ${add.length} รูป…`);
+  });
+  root.addEventListener('click', (e) => {
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      if (window.confirm('ลบภาพนี้ใช่ไหม')) save({ remove: [photos[Number(del.dataset.del)]] }, 'กำลังลบภาพ…');
+      return;
+    }
+    const img = e.target.closest('.jp__item img');
+    if (!img) return;
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.innerHTML = `<img src="${img.src}" alt="${esc(img.alt)}"><button type="button" class="lightbox__close" aria-label="ปิด">×</button>`;
+    box.addEventListener('click', () => { box.remove(); document.body.classList.remove('no-scroll'); });
+    document.body.appendChild(box);
+    document.body.classList.add('no-scroll');
+  });
+
   const eventDetail = (i, j) => {
     const d = DAYS[i];
     const e = d.events[j];
@@ -103,9 +188,8 @@
         <h2 class="tl-detail__event">${esc(e.title)}</h2>
         ${e.place ? `<p class="mm__place is-big">${PIN}${esc(e.place)}</p>` : ''}
         ${e.map ? `<a class="mm__map" href="${mapUrl(e.map)}" target="_blank" rel="noopener">${PIN} เปิดแผนที่</a>` : ''}
-        ${e.text ? `<div class="tl-detail__text">${esc(e.text).replace(/\n/g, '<br>')}</div>` : `
-          <div class="placeholder"><strong>กำลังจัดทำเนื้อหา</strong>รายละเอียดและภาพของกิจกรรมนี้จะเพิ่มเข้ามาเร็ว ๆ นี้</div>`}
-        ${(e.photos || []).length ? `<div class="tl-detail__pics">${e.photos.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+        ${e.text ? `<div class="tl-detail__text">${esc(e.text).replace(/\n/g, '<br>')}</div>` : ''}
+        <section class="jp" id="jp"><p class="jp__empty">กำลังโหลดภาพ…</p></section>
       </article>
       <nav class="tl-pager">${prev}${next}</nav>`;
   };
@@ -136,6 +220,13 @@
     if (i >= 0 && i < DAYS.length && j >= 0 && j < (DAYS[i].events || []).length) {
       root.innerHTML = eventDetail(i, j);
       window.scrollTo(0, 0);
+      const k = curKey = keyOf(i, j);
+      photos = [];
+      loadPhotos(k).then((p) => {
+        if (curKey !== k) return;
+        photos = p || [];
+        renderPhotos(p !== null);
+      });
     } else if (i >= 0 && i < DAYS.length) {
       root.innerHTML = detail(i);
       window.scrollTo(0, 0);
