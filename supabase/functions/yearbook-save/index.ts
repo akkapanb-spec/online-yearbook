@@ -112,6 +112,24 @@ Deno.serve(async (req) => {
       return json({ ok: true, data: next });
     }
 
+    // หัวข้อ 08 ความคิดเห็น / ข้อเสนอแนะ / คำชื่นชม
+    if (action === "comment") {
+      const kind = ["comment", "suggest", "praise"].includes(body.kind) ? body.kind : "comment";
+      const message = typeof body.message === "string" ? body.message.trim().slice(0, 1500) : "";
+      const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
+      if (message.length < 2) return json({ error: "กรุณาพิมพ์ข้อความ" }, 400);
+      const { data, error } = await db.from("yb_comments").insert({ kind, message, name }).select().single();
+      if (error) throw error;
+      return json({ ok: true, comment: data });
+    }
+    if (action === "agree") {
+      const id = Number(body.id);
+      if (!Number.isInteger(id) || id <= 0) return json({ error: "bad id" }, 400);
+      const { data, error } = await db.rpc("yb_comment_agree", { cid: id, delta: body.undo ? -1 : 1 });
+      if (error) throw error;
+      return json({ ok: true, agrees: data });
+    }
+
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     return json({ error: String((e as Error)?.message || e) }, 500);

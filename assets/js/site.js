@@ -9,6 +9,7 @@ const MENU = [
   { th: 'รอยทางแห่งศรัทธา', en: 'Journey of Faith', href: 'sections/journey-of-faith.html' },
   { th: 'การถวายปัจจัยมหากุศล', href: 'sections/offerings.html' },
   { th: 'สะพานบุญบำรุงสังฆาราม', href: 'sections/merit-bridge.html' },
+  { th: 'ความคิดเห็น / ข้อเสนอแนะ / คำชื่นชม', href: 'sections/feedback.html' },
 ];
 
 (function () {
