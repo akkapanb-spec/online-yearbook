@@ -6,6 +6,7 @@
 window.YB = {
   url: 'https://xatietwazvszxtahekmv.supabase.co',
   key: 'sb_publishable__Q7rL45E7_TRxBZmGyTFhA_DIEfyXOF',
+  NEW_DAYS: 3, // ป้าย "ใหม่" แสดงกี่วันหลังกรอก/แก้ไข
   sections: {
     elders: { prefix: 'T', title: 'พระเถรานุเถระ', page: 'sections/elders.html' },
     nawaka: { prefix: 'M', title: 'พระนวกะโพธิ', page: 'sections/nawaka-bodhi.html' },
