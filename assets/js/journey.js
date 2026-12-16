@@ -52,7 +52,16 @@
         { time: '18.30 น.', title: 'วัดไทยกุสินาราเฉลิมราชย์', place: '', map: 'Wat Thai Kusinara Chalermraj, Kushinagar' }
       ]
     },
-    { date: '6 ธ.ค. 2569' },
+    {
+      date: '6 ธ.ค. 2569',
+      events: [
+        { time: '07.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ', place: 'ณ สถานที่ปรินิพพาน (สังเวชนียสถาน) สาลวโนทยาน เมืองกุสินารา (กุศินคร) รัฐอุตตรประเทศ', map: 'Mahaparinirvana Temple, Kushinagar' },
+        { time: '08.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ-ถวายผ้าคลุม พระพุทธรูปหินทรายปางปรินิพพาน', place: 'ณ มหาปรินิพพานวิหารและสถูป', map: 'Mahaparinirvana Temple, Kushinagar' },
+        { time: '11.00 น.', title: 'ออกรับบิณฑบาต ฉันภัตตาหารเพล', place: 'ณ ลานธรรมโพธิวงศ์', map: 'Wat Thai Kusinara Chalermraj, Kushinagar' },
+        { time: '15.00 น.', title: 'สักการะ-เจริญพระพุทธมนต์-ทำประทักษิณ', place: 'มกุฏพันธนเจดีย์ (รัมภาร์สถูป) สถานที่ถวายพระเพลิง', map: 'Ramabhar Stupa, Kushinagar' },
+        { time: '17.00 น.', title: 'พิธีเจริญพระพุทธมนต์ ถวายในหลวง ร.9', place: 'ณ ลานพระบรมรูป และกราบสักการะพระบรมสารีริกธาตุ ณ วัดไทยกุสินาราเฉลิมราชย์', map: 'Wat Thai Kusinara Chalermraj, Kushinagar' }
+      ]
+    },
     { date: '7 ธ.ค. 2569' },
     { date: '8 ธ.ค. 2569' },
     { date: '9 ธ.ค. 2569' },
