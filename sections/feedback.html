@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261216i">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261216j">
 </head>
 <body class="inner">
   <header class="page-head">
@@ -30,7 +30,12 @@
         <label class="fb-kind"><input type="radio" name="kind" value="praise"><span>🙏 คำชื่นชม</span></label>
       </div>
       <label class="field"><span>ชื่อ (ไม่ใส่ก็ได้)</span><input name="name" maxlength="80" autocomplete="name" placeholder="เช่น พระสมชาย (M 5)"></label>
-      <label class="field"><span>ข้อความ</span><textarea name="message" rows="4" maxlength="1500" required placeholder="พิมพ์ข้อความของท่านที่นี่"></textarea></label>
+      <label class="field"><span>ข้อความ</span><textarea name="message" rows="4" maxlength="1500" placeholder="พิมพ์ข้อความของท่านที่นี่"></textarea></label>
+      <div class="field fb-photos">
+        <span>แนบรูปภาพ (ไม่เกิน 3 รูป)</span>
+        <div class="fb-photos__row" id="fb-thumbs"></div>
+        <label class="btn-ghost fb-photos__add" id="fb-add">📷 เลือกรูปภาพ<input type="file" accept="image/*" multiple id="fb-file" hidden></label>
+      </div>
       <button class="btn-main" type="submit" id="fb-send">ส่งข้อความ</button>
       <p class="entry-msg" id="fb-msg" role="status"></p>
     </form>
@@ -39,9 +44,9 @@
     <div class="fb-list" id="fb-list"><p class="profiles__loading">กำลังโหลดข้อความ…</p></div>
   </main>
 
-  <script src="../assets/js/site.js?v=20261216i"></script>
-  <script src="../assets/js/yearbook-db.js?v=20261216i"></script>
-  <script src="../assets/js/updates.js?v=20261216i"></script>
-  <script src="../assets/js/feedback.js?v=20261216i"></script>
+  <script src="../assets/js/site.js?v=20261216j"></script>
+  <script src="../assets/js/yearbook-db.js?v=20261216j"></script>
+  <script src="../assets/js/updates.js?v=20261216j"></script>
+  <script src="../assets/js/feedback.js?v=20261216j"></script>
 </body>
 </html>

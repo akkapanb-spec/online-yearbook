@@ -12,7 +12,7 @@
   const since = new Date(Date.now() - YB.NEW_DAYS * 864e5).toISOString();
   const [rows, notes] = await Promise.all([
     YB.load(`select=code,section,data,updated_at&updated_at=gte.${encodeURIComponent(since)}&order=updated_at.desc&limit=30`),
-    YB.load(`select=id,kind,name,message,created_at&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=30`, 6000, 'yb_comments')
+    YB.load(`select=id,kind,name,message,photos,created_at&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=30`, 6000, 'yb_comments')
   ]);
   const people = (rows || []).filter((r) => r.data && (r.data.name || r.data.rank)).map((r) => ({ t: r.updated_at, r }));
   const comments = (notes || []).map((c) => ({ t: c.created_at, c }));
@@ -50,7 +50,7 @@
       if (c) {
         return `<li><a href="${root}sections/feedback.html#c-${Number(c.id)}">
           <span class="updates__code is-note">${esc((KINDS[c.kind] || KINDS.comment).split(' ')[0])} 08</span>
-          <span class="updates__name">“${esc(cut(c.message, 60))}”</span>
+          <span class="updates__name">${c.message ? `“${esc(cut(c.message, 60))}”` : '📷 รูปภาพ'}</span>
           <span class="updates__meta">${esc((KINDS[c.kind] || KINDS.comment).split(' ')[1])} · ${esc(c.name || 'ไม่ระบุชื่อ')} · ${ago(c.created_at)}</span>
         </a></li>`;
       }

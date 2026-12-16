@@ -117,8 +117,18 @@ Deno.serve(async (req) => {
       const kind = ["comment", "suggest", "praise"].includes(body.kind) ? body.kind : "comment";
       const message = typeof body.message === "string" ? body.message.trim().slice(0, 1500) : "";
       const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
-      if (message.length < 2) return json({ error: "กรุณาพิมพ์ข้อความ" }, 400);
-      const { data, error } = await db.from("yb_comments").insert({ kind, message, name }).select().single();
+      const list = Array.isArray(body.photos) ? body.photos.filter((p: unknown) => typeof p === "string" && p).slice(0, 3) : [];
+      if (message.length < 2 && !list.length) return json({ error: "กรุณาพิมพ์ข้อความ หรือแนบรูป" }, 400);
+      const base = `${Deno.env.get("SUPABASE_URL")}/storage/v1/object/public/yearbook/`;
+      const photos: string[] = [];
+      for (const p of list) { // แนบรูปได้ไม่เกิน 3 รูป
+        const { type, ext, bin } = decodePhoto(p);
+        const path = `comments/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+        const { error } = await db.storage.from("yearbook").upload(path, bin, { contentType: type, upsert: false });
+        if (error) throw error;
+        photos.push(base + path);
+      }
+      const { data, error } = await db.from("yb_comments").insert({ kind, message, name, photos }).select().single();
       if (error) throw error;
       return json({ ok: true, comment: data });
     }
