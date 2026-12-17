@@ -185,6 +185,37 @@
     const gm = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pl.visits[0].e.map);
     L.marker(pl.p.ll, { icon }).bindPopup(`<div class="jm-pop"><h3>${pl.n}. ${esc(nm)}</h3><ul>${visitList(pl.visits)}</ul><a class="jm-gm" href="${gm}" target="_blank" rel="noopener">เปิดใน Google Maps</a></div>`, { maxWidth: 280 }).addTo(placeLayer);
   });
+  // ปุ่มขยายแผนที่เต็มจอ
+  const wrap = app.querySelector('.jmap-wrap');
+  const FS_IN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const FS_OUT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  let fsBtn;
+  const setFull = (on) => {
+    wrap.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('jmap-lock', on);
+    fsBtn.innerHTML = on ? FS_OUT : FS_IN;
+    fsBtn.title = on ? 'ย่อแผนที่' : 'ขยายเต็มจอ';
+    fsBtn.setAttribute('aria-label', fsBtn.title);
+    setTimeout(() => map.invalidateSize(), 60);
+  };
+  const FsControl = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const box = L.DomUtil.create('div', 'leaflet-bar jm-fs');
+      fsBtn = L.DomUtil.create('a', '', box);
+      fsBtn.href = '#';
+      fsBtn.setAttribute('role', 'button');
+      fsBtn.innerHTML = FS_IN;
+      fsBtn.title = 'ขยายเต็มจอ';
+      fsBtn.setAttribute('aria-label', fsBtn.title);
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.on(fsBtn, 'click', (ev) => { L.DomEvent.preventDefault(ev); setFull(!wrap.classList.contains('is-full')); });
+      return box;
+    }
+  });
+  map.addControl(new FsControl());
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && wrap.classList.contains('is-full')) setFull(false); });
+
   const syncLayers = () => {
     map.getContainer().classList.toggle('jm-far', map.getZoom() < 7.75);
     if (map.getZoom() >= 11) { map.removeLayer(cityLayer); placeLayer.addTo(map); }
