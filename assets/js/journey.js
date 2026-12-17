@@ -129,7 +129,14 @@
         { time: '18.00 น.', title: 'เดินทางถึง', place: 'ณ วัดไทยสารนาถ เมืองพาราณสี', map: 'Wat Thai Sarnath, Varanasi' }
       ]
     },
-    { date: '13 ธ.ค. 2569' },
+    {
+      date: '13 ธ.ค. 2569',
+      events: [
+        { time: "07.00 น.", title: "สักการะ-เจริญพระพุทธมนต์", place: "ณ ป่าอิสิปตนมฤคทาย สังเวชนียสถาน เมืองพาราณสี รัฐอุตตรประเทศ และธรรมเมกขสถูป", map: "Dhamek Stupa, Sarnath, Varanasi", caption: "ป่าอิสิปตนมฤคทาย: จุดที่พระพุทธเจ้าทรงแสดงปฐมเทศนา ธัมมจักกัปปวัตตนสูตร แก่ปัญจวัคคีย์ในวันอาสาฬหบูชา, พระรัตนตรัยครบองค์ 3 ครั้งแรก และพระอัญญาโกณฑัญญะได้บรรลุธรรมเป็นพระสงฆ์รูปแรก\n\nธรรมเมกขสถูป: พระเจ้าอโศกมหาราชสร้างรำลึกถึงจุดแสดงปฐมเทศนา มรดกโลกยูเนสโกในปี พ.ศ. 2569 (2026)" },
+        { time: "11.30 น.", title: "ฉันภัตตาหารเพล และถวายผ้าป่าสร้างสังฆาราม", place: "ณ วัดโพธิโมลีราชบัณฑิต 936 รัฐพิหาร", map: "วัดโพธิโมลีราชบัณฑิต" },
+        { time: "17.00 น.", title: "เดินทางถึง", place: "ณ วัดไทยพุทธคยา", map: "Wat Thai Buddhagaya, Bodh Gaya" }
+      ]
+    },
     { date: '14 ธ.ค. 2569' },
     { date: '15 ธ.ค. 2569' },
     { date: '16 ธ.ค. 2569' },
@@ -209,7 +216,7 @@
         <p class="jp__head">ภาพบรรยากาศ <span>${photos.length} / ${MAX}</span></p>
         ${photos.length ? `<div class="jp__grid">${photos.map((u, n) => `<span class="jp__item">
           <img src="${esc(u)}" alt="ภาพที่ ${n + 1}" loading="lazy"></span>`).join('')}</div>` : '<p class="jp__empty">ยังไม่มีภาพ</p>'}
-        ${curCaption ? `<p class="jp__caption">${esc(curCaption)}</p>` : ''}
+        ${curCaption ? `<p class="jp__caption">${esc(curCaption).replace(/\n/g, '<br>')}</p>` : ''}
         ${isOnline ? `<button type="button" class="jp__btn" data-jp="edit">${photos.length ? '✎ แก้ไขรูปภาพ' : '📷 เพิ่มรูปภาพ'}</button>` : ''}
         <p class="entry-msg" id="jp-msg" role="status"></p>`;
       return;
