@@ -156,7 +156,6 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const list = () => `
-    <a class="jmap-link" href="journey-map.html"><span aria-hidden="true">🗺</span> ดูแผนที่การเดินทางทั้งหมด</a>
     <ol class="tl">
       ${DAYS.map((d, i) => `<li class="tl__item">
         <a class="tl__btn" href="#day-${i + 1}">
