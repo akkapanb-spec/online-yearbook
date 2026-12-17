@@ -884,3 +884,62 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .jp__item.is-removed .jp__tag { background: #c0392b; color: #fff; }
 .nw { white-space: nowrap; }
 .jp__caption { margin: 12px 0 0; text-align: left; font-size: 14.5px; line-height: 1.75; color: var(--ink); background: rgba(217, 191, 127, .12); border-left: 3px solid #c9a24a; border-radius: 0 10px 10px 0; padding: 10px 14px; }
+
+/* ===== แผนที่การเดินทาง ===== */
+.jmap-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 18px; padding: 14px 18px; border-radius: 16px; background: var(--green); color: #fffdf8; text-decoration: none; font-family: var(--serif); font-size: 17px; box-shadow: 0 4px 14px rgba(20, 50, 31, .18); }
+.jmap-link:active { background: var(--green-deep); }
+.jmap-intro { margin: 0 0 14px; color: #5b584f; line-height: 1.7; }
+.jmap-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 14px; }
+.jmap-stats div { background: #fffdf8; border: 1px solid rgba(184, 145, 58, .3); border-radius: 14px; padding: 10px 4px; text-align: center; }
+.jmap-stats b { display: block; font-family: var(--serif); font-size: 24px; color: var(--green); line-height: 1.2; }
+.jmap-stats span { font-size: 13px; color: #8a7a52; }
+.jmap-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
+.jmap-chips::-webkit-scrollbar { display: none; }
+.jmap-chip { flex: 0 0 auto; border: 1px solid rgba(184, 145, 58, .45); background: #fffdf8; color: var(--green); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 15px; cursor: pointer; }
+.jmap-chip.is-on { background: var(--green); border-color: var(--green); color: #fffdf8; }
+.jmap-wrap { border-radius: 18px; overflow: hidden; border: 1px solid rgba(184, 145, 58, .4); box-shadow: 0 4px 16px rgba(20, 50, 31, .1); }
+#jmap { height: 62vh; min-height: 360px; max-height: 640px; background: #eef0ea; }
+.jmap-fail { padding: 40px 20px; text-align: center; color: #8a7a52; }
+.jmap-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 10px 0 16px; font-size: 13px; color: #6b675c; }
+.jmap-legend .lg { display: inline-block; width: 26px; height: 0; border-top: 4px solid #b8913a; border-radius: 2px; margin-left: 6px; }
+.jmap-legend .lg--move { border-top: 3px dashed #1f4a37; }
+.jmap-legend .lg--fly { border-top: 3px dotted #1f4a37; }
+.jmap-panel { background: #fffdf8; border: 1px solid rgba(184, 145, 58, .3); border-radius: 18px; padding: 16px 16px 8px; margin-bottom: 14px; }
+.jmap-panel__h { font-family: var(--serif); font-size: 20px; color: var(--green); margin: 0 0 10px; }
+.jmap-panel__h small { display: block; font-family: inherit; font-size: 13px; color: #a8893f; font-weight: 400; }
+.jmap-route { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.jmap-route li { counter-increment: r; border-top: 1px solid rgba(184, 145, 58, .2); }
+.jmap-route li:first-child { border-top: 0; }
+.jmap-route button { display: grid; grid-template-columns: 34px 1fr; width: 100%; text-align: left; background: none; border: 0; padding: 10px 0; font: inherit; color: var(--ink); cursor: pointer; }
+.jmap-route button::before { content: counter(r); grid-row: span 2; align-self: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fffdf8; font-size: 13px; display: grid; place-items: center; }
+.jmap-route b { font-family: var(--serif); font-size: 17px; color: var(--green); }
+.jmap-route span { font-size: 14px; color: #7a7466; }
+.jmap-day { list-style: none; margin: 0; padding: 0; }
+.jmap-day li { border-top: 1px solid rgba(184, 145, 58, .2); }
+.jmap-day li:first-child { border-top: 0; }
+.jmap-day a { display: grid; grid-template-columns: 34px 1fr; gap: 0; padding: 10px 0; text-decoration: none; color: var(--ink); }
+.jmap-day__n { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #c0392b; color: #fff; display: grid; place-items: center; font-size: 12px; margin-top: 2px; }
+.jmap-day b { color: #a8893f; font-weight: 600; }
+.jmap-day small { display: block; color: #7a7466; font-size: 13px; }
+.jmap-note { font-size: 13px; color: #8a8576; line-height: 1.7; }
+.jmap-back { display: inline-block; margin: 6px 0 20px; color: var(--green); }
+/* หมุดบนแผนที่ */
+.jm-city { display: flex !important; align-items: center; gap: 6px; white-space: nowrap; width: auto !important; height: auto !important; }
+.jm-city__n { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fffdf8; border: 3px solid #d9bf7f; box-sizing: border-box; display: grid; place-items: center; font-weight: 600; font-size: 13px; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.jm-city__t { background: rgba(255, 253, 248, .94); border: 1px solid rgba(184, 145, 58, .5); border-radius: 10px; padding: 2px 8px 3px; font-family: var(--serif); font-size: 14px; color: var(--green); line-height: 1.3; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.jm-city__t small { display: block; font-family: Sarabun, sans-serif; font-size: 11px; color: #a8893f; }
+.jm-pin span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #c0392b; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 2px 5px rgba(0, 0, 0, .3); color: #fff; font-size: 11px; font-weight: 600; }
+.jm-pin span { text-indent: 0; }
+.jm-pop h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 16px; color: var(--green); }
+.jm-pop p { margin: 0 0 8px; color: #7a7466; }
+.jm-pop ul { margin: 0 0 8px; padding-left: 16px; }
+.jm-pop li { margin: 0 0 4px; }
+.jm-pop a { color: var(--ink); }
+.jm-pop b { color: #a8893f; }
+.jm-pop .jm-gm { color: var(--green); font-weight: 600; }
+.jm-zoom { border: 0; background: var(--green); color: #fffdf8; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+.leaflet-container { font-family: Sarabun, sans-serif; }
+
+.jm-pin i, .jmap-day__n i { font-style: normal; transform: rotate(45deg); }
+.jm-far .jm-city__t small { display: none; }
+.jm-far .jm-city__t { font-size: 12px; padding: 1px 6px; }

@@ -150,11 +150,13 @@
     { date: '17 ธ.ค. 2569' }
   ];
 
+  window.JOURNEY_DAYS = DAYS; // ใช้ร่วมกับหน้าแผนที่การเดินทาง (journey-map.js)
   const root = document.getElementById('journey');
   if (!root) return;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const list = () => `
+    <a class="jmap-link" href="journey-map.html"><span aria-hidden="true">🗺</span> ดูแผนที่การเดินทางทั้งหมด</a>
     <ol class="tl">
       ${DAYS.map((d, i) => `<li class="tl__item">
         <a class="tl__btn" href="#day-${i + 1}">
