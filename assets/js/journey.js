@@ -137,7 +137,14 @@
         { time: "17.00 น.", title: "เดินทางถึง", place: "ณ วัดไทยพุทธคยา", map: "Wat Thai Buddhagaya, Bodh Gaya" }
       ]
     },
-    { date: '14 ธ.ค. 2569' },
+    {
+      date: '14 ธ.ค. 2569',
+      events: [
+        { time: '08.00 น.', title: 'พิธีรับฉายาบัตร / เกียรติบัตร', place: 'ณ พระอุโบสถ', map: 'Wat Thai Buddhagaya, Bodh Gaya' },
+        { time: '18.45 น.', title: 'เดินทางถึงสนามบินสุวรรณภูมิ', place: '', map: 'Suvarnabhumi Airport' },
+        { time: '20.00 น.', title: 'เดินทางถึงวัดบึงทองหลาง', place: '', map: 'วัดบึงทองหลาง' }
+      ]
+    },
     { date: '15 ธ.ค. 2569' },
     { date: '16 ธ.ค. 2569' },
     { date: '17 ธ.ค. 2569' }
