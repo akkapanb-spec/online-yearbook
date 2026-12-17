@@ -943,3 +943,9 @@ img.profile__pic.is-before, img.profile__pic.is-group { aspect-ratio: auto; heig
 .jm-pin i, .jmap-day__n i { font-style: normal; transform: rotate(45deg); }
 .jm-far .jm-city__t small { display: none; }
 .jm-far .jm-city__t { font-size: 12px; padding: 1px 6px; }
+
+/* แผนที่เต็มจอ */
+.jmap-wrap.is-full { position: fixed; inset: 0; z-index: 3000; border-radius: 0; border: 0; }
+.jmap-wrap.is-full #jmap { height: 100%; max-height: none; min-height: 0; }
+html.jmap-lock, html.jmap-lock body { overflow: hidden; }
+.jm-fs a { display: grid !important; place-items: center; width: 40px !important; height: 40px !important; color: var(--green) !important; background: #fffdf8; }
